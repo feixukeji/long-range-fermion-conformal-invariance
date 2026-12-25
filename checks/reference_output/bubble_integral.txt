@@ -1,0 +1,4 @@
+d = 1   c_u = 0.180801   integral = 0.10522199   formula = 0.10522199   relative error = 4.4e-09   |int u| < 1e-8: True   OK
+d = 2   c_u = 0.070524   integral = 0.05029493   formula = 0.05029493   relative error = 8.3e-16   |int u| < 1e-8: True   OK
+d = 3   c_u = 0.029177   integral = 0.01721768   formula = 0.01721768   relative error = 1.0e-13   |int u| < 1e-8: True   OK
+ALL CHECKS PASSED

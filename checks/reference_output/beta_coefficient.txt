@@ -1,0 +1,5 @@
+N =  4   b_N = 16   expected -4(N-8) =  16   OK
+N =  6   b_N = 8   expected -4(N-8) =   8   OK
+N =  8   b_N = 0   expected -4(N-8) =   0   OK
+N = 10   b_N = -8   expected -4(N-8) =  -8   OK
+ALL CHECKS PASSED

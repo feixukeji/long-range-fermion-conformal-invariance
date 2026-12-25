@@ -1,0 +1,4 @@
+d = 1   identity (1): True   div xi_b = d sigma_b: True   identity (2): True
+d = 2   identity (1): True   div xi_b = d sigma_b: True   identity (2): True
+d = 3   identity (1): True   div xi_b = d sigma_b: True   identity (2): True
+ALL CHECKS PASSED

@@ -1,0 +1,4 @@
+t =  0.12   I: ratio 1.000000   D = G - B: ratio 1.000000   (G alone: 1.7628)   OK
+t = -0.20   I: ratio 1.000000   D = G - B: ratio 1.000000   (G alone: 2.4487)   OK
+t =  0.25   I: ratio 1.000000   D = G - B: ratio 1.000000   (G alone: 1.7514)   OK
+ALL CHECKS PASSED

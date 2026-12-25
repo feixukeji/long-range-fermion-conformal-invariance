@@ -1,0 +1,54 @@
+structure Conformal.WardData.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {ι : Type u_2} [Fintype ι] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [MeasurableSpace E] [BorelSpace E] (Δ : ℝ) (S : (ι → E) → F) : Prop
+number of parameters: 13
+fields:
+  Conformal.WardData.cont : ContinuousOn S (Conformal.Conf ι E)
+  Conformal.WardData.transl : ∀ (a : E), ∀ x ∈ Conformal.Conf ι E, (S fun i => x i + a) = S x
+  Conformal.WardData.rot : ∀ (A : E ≃ₗᵢ[ℝ] E), ∀ x ∈ Conformal.Conf ι E, (S fun i => A (x i)) = S x
+  Conformal.WardData.scale : ∀ (r : ℝ),
+      0 < r → ∀ x ∈ Conformal.Conf ι E, (S fun i => r • x i) = r ^ (-(↑(Fintype.card ι) * Δ)) • S x
+  Conformal.WardData.special : Conformal.SpecialWard Δ S
+constructor:
+  Conformal.WardData.mk.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {ι : Type u_2} [Fintype ι] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [MeasurableSpace E] [BorelSpace E] {Δ : ℝ} {S : (ι → E) → F} (cont : ContinuousOn S (Conformal.Conf ι E))
+    (transl : ∀ (a : E), ∀ x ∈ Conformal.Conf ι E, (S fun i => x i + a) = S x)
+    (rot : ∀ (A : E ≃ₗᵢ[ℝ] E), ∀ x ∈ Conformal.Conf ι E, (S fun i => A (x i)) = S x)
+    (scale : ∀ (r : ℝ), 0 < r → ∀ x ∈ Conformal.Conf ι E, (S fun i => r • x i) = r ^ (-(↑(Fintype.card ι) * Δ)) • S x)
+    (special : Conformal.SpecialWard Δ S) : Conformal.WardData Δ S
+def Conformal.SpecialWard.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      {ι : Type u_2} →
+        [Fintype ι] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [NormedSpace ℝ F] →
+                [FiniteDimensional ℝ E] → [inst_6 : MeasurableSpace E] → [BorelSpace E] → ℝ → ((ι → E) → F) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι} [Fintype ι] {F} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] Δ S =>
+  ∀ (b : E) (f : ι → E → ℝ),
+    Conformal.IsProdTest (Conformal.Conf ι E) f →
+      ∫ (x : ι → E),
+          ((-(fderiv ℝ (Conformal.prodFun f) x) fun i => Conformal.xi b (x i)) +
+              (2 * (Δ - ↑(Module.finrank ℝ E)) * ∑ i, inner ℝ b (x i)) * Conformal.prodFun f x) •
+            S x =
+        0
+@Conformal.mobius_covariance : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {ι : Type u_2} [inst_3 : Fintype ι] {F : Type u_3} [inst_4 : NormedAddCommGroup F]
+  [inst_5 : NormedSpace ℝ F] [CompleteSpace F] [inst_7 : MeasurableSpace E] [inst_8 : BorelSpace E],
+  2 ≤ Module.finrank ℝ E →
+    ∀ {Δ : ℝ} {S : (ι → E) → F},
+      Conformal.WardData Δ S →
+        ∀ {f : Equiv.Perm (OnePoint E)},
+          f ∈ Conformal.Mobius E →
+            ∀ {x y : ι → E},
+              Function.Injective x →
+                (∀ (i : ι), f ↑(x i) = ↑(y i)) →
+                  S x = (∏ i, Conformal.absJac f (x i) ^ (Δ / ↑(Module.finrank ℝ E))) • S y
+'Conformal.mobius_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conformal.inversion_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conformal.Mobius.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conformal.weak_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conformal.eq_of_weak_translation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1003 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist[enumerate]{label=(\roman*),leftmargin=*}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Lf}{\mathsf L}
+\newcommand{\gr}{\mathfrak g}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Conf}{\mathrm{Conf}}
+\newcommand{\cst}{\operatorname{const}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{Conformal invariance of a non-Gaussian fixed point\\ of long-range symplectic fermions}
+\author{Xulei Sun\thanks{Yale University. Email: \href{mailto:xulei.sun@yale.edu}{\texttt{xulei.sun@yale.edu}}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider $N$-component symplectic fermions on $\R^d$, $d=1,2,3$, with a long-range kinetic term that gives the field the scaling dimension $\Delta=d/4-\eps/2$, and a quartic interaction that is weakly relevant for $\eps>0$ ($N\ge4$ even, $N\ne8$). For small $\eps\ne0$ the renormalization group has a non-Gaussian fixed point. Its conformal invariance was posed as an open problem by Giuliani, Mastropietro and Rychkov. We prove that the correlation functions of the fermion field at this fixed point have scaling limits that are covariant under conformal transformations: under all M\"obius transformations for $d=2,3$, and for $d=1$ under those whose pole lies outside the smallest interval containing the points. The limits do not depend on the ultraviolet cutoff, up to a normalization of the field, and they are not Gaussian. The mechanism is the following. A special conformal transformation turns a uniform cutoff into a position-dependent one. The resulting defect in the conformal Ward identity is an eigenvector of the linearized renormalization group, in a sector of vector-valued perturbations, with eigenvalue equal to the rescaling factor. The linearized map contracts this sector, so the defect vanishes.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The problem}
+
+At a continuous phase transition the correlations of a system are expected to become invariant under dilations at large distances. Polyakov \cite{Polyakov} proposed that they are invariant under the larger group of conformal transformations, which rescale lengths by a factor depending on the position. The heuristic reason is that a conformal map looks near every point like a rotation followed by a dilation, so a system with short-range interactions that is invariant under these two should be invariant under the map as well. This hypothesis is the starting point of conformal field theory. The renormalization group explains scale invariance: the critical theory is a fixed point. It does not by itself explain conformal invariance. There are theories that are scale invariant and not conformally invariant, and the passage from one property to the other needs a further argument \cite{Nakayama}. For local theories the argument goes through the stress tensor. Long-range models have no local stress tensor \cite{PRVZ}.
+
+Rigorous proofs of conformal invariance of scaling limits are mostly two-dimensional. They cover exactly solvable lattice models, for instance dimers \cite{Kenyon} and the Ising model \cite{Smirnov,CHI,CGN}. Constructive renormalization group methods give scaling limits of non-integrable perturbations of the planar Ising and dimer models \cite{GGM,GMT}. In dimension three, conformal invariance has been proved for the scaling limit of clusters of the critical loop soup \cite{CaiDing}.
+
+Models with a long-range kinetic term and a small parameter $\eps$ are natural candidates for a proof in dimension $d\ge2$ of conformal invariance at an interacting fixed point. Non-Gaussian renormalization group fixed points of such models have been constructed in several cases: for fermions in \cite{GK1,GK2,GMR,Greenblatt}, and for the $\varphi^4$ field in three dimensions in \cite{BMS}; see also \cite{Abdesselam07}. Abdesselam \cite{Abdesselam18} formulated precise conjectures on conformal invariance for the long-range $\varphi^4$ model. For the fermionic model of Giuliani, Mastropietro and Rychkov, conformal invariance is listed as an open question in \cite[Section 8.1.3]{GMR}. We answer it for the correlation functions of the fermion field.
+
+\subsection{The model and the main result}
+
+Let $N\ge4$ be even and let $\Omega$ be the standard $N\times N$ symplectic matrix, with diagonal blocks $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Let $\psi=(\psi_1,\dots,\psi_N)$ be a Grassmann field on $\R^d$ with Gaussian covariance
+\begin{equation}\label{eq:cov-intro}
+\langle\psi_a(x)\psi_b(y)\rangle=\Omega_{ab}\,P(x-y),\qquad \hat P(q)=\frac{\chi_u(\abs q)}{\abs q^{d-2\Delta}},\qquad \Delta=\frac d4-\frac\eps2 ,
+\end{equation}
+where $\chi_u$ is real, decays fast at infinity and $\chi_u(0)\ne0$. At large distances $P(x)\sim c_u\abs x^{-2\Delta}$. The function $u$ that determines the ultraviolet cutoff belongs to the class $\cU$ of Definition~\ref{def:cutoff}. This class contains the cutoffs of \cite{GMR}. The interactions we consider are invariant under translations, rotations and $\mathrm{Sp}(N)$. The two relevant ones are $\int\psi\Omega\psi$ and $\int(\psi\Omega\psi)^2$.
+
+A renormalization group step $R_\gamma$ integrates out the fluctuations on length scales between $1$ and $\gamma$ and rescales lengths by $\gamma$.
+
+\begin{theorem}\label{thm:main}
+Let $d\in\{1,2,3\}$, let $N\ge4$ be even with $N\ne8$, and let $u\in\cU$. There is $\eps_0>0$ such that the following holds for $0<\abs\eps\le\eps_0$.
+\begin{enumerate}
+\item For every step $\gamma\in[\gamma_0,\gamma_0^2]$, where $\gamma_0$ is large, the map $R_\gamma$ has exactly one non-zero fixed point $H_*$ in a small ball of interactions, and $H_*$ does not depend on $\gamma$.
+\item Consider the theory with covariance \eqref{eq:cov-intro} and interaction $H_*$. For every $n$ the limit
+\[
+S_n(x_1,\dots,x_n)=\lim_{\Lambda\to\infty}\Lambda^{n\Delta}\bigl\langle\psi(\Lambda x_1)\cdots\psi(\Lambda x_n)\bigr\rangle
+\]
+exists, uniformly on compact sets of distinct points. It is continuous, invariant under translations, $O(d)$ and $\mathrm{Sp}(N)$, and $S_n(\mu x)=\mu^{-n\Delta}S_n(x)$ for every $\mu>0$.
+\item Let $f$ be a M\"obius transformation of $\R^d\cup\{\infty\}$ and let $x_1,\dots,x_n$ be distinct points with $f(x_i)\ne\infty$. Assume that $d\ge2$, or that $d=1$ and $f^{-1}(\infty)\notin[\min_ix_i,\max_ix_i]$. Then
+\begin{equation}\label{eq:covariance}
+S_n(x_1,\dots,x_n)=\prod_{i=1}^n\abs{J_f(x_i)}^{\Delta/d}\;S_n\bigl(f(x_1),\dots,f(x_n)\bigr),
+\end{equation}
+where $J_f$ is the Jacobian determinant.
+\item The limits do not depend on the cutoff: for $u,u'\in\cU$ and $\abs\eps$ small depending on $u$ and $u'$, $S_n^{u}=(c_u/c_{u'})^{n/2}S_n^{u'}$.
+\item $S_2(x,y)_{ab}=C_\psi\,\Omega_{ab}\abs{x-y}^{-2\Delta}$ with $C_\psi=c_u+O(\eps)$, and the truncated four-point function does not vanish identically.
+\end{enumerate}
+\end{theorem}
+
+The correlation functions in (ii) are defined by removing the infrared cutoff one renormalization group step at a time. They can equally be obtained by doing the whole Grassmann integral on a torus and then letting the volume tend to infinity (Theorem~\ref{thm:torus}). The existence of a non-Gaussian fixed point for this model was proved before, in other spaces of interactions, in \cite{GMR,Greenblatt}. For the cutoffs of \cite{GMR}, the fixed point constructed there is the fixed point $H_*$ (Proposition~\ref{prop:GMR}), so items (ii)--(v) apply to it.
+
+\subsection{Idea of the proof}
+
+\paragraph{The renormalization group.} The covariance is a superposition of fluctuations on all length scales larger than one,
+\[
+P(x)=\int_0^1\frac{d\tau}{\tau}\,\tau^{2\Delta}u(\tau x),
+\]
+where $u$ is smooth, decays fast and has integral zero. The fluctuations with $\tau\in[1/\gamma,1]$ have range about $\gamma$. Integrating them out and rescaling lengths by $\gamma$ turns an interaction $V$ into a new interaction $R_\gamma V$. A fixed point $H_*=R_\gamma H_*$ describes a theory that looks the same on all scales. Because the field is fermionic, the expansion of $R_\gamma V$ in powers of $V$ converges absolutely in a suitable Banach space of kernels. Near zero only the two local terms $\int\psi\Omega\psi$ and $\int(\psi\Omega\psi)^2$ grow under $R_\gamma$; all other directions contract by a power of $\gamma$. The quartic coupling grows like $\gamma^{2\eps}$ and receives a second-order correction with a non-zero coefficient, which gives a non-zero fixed point with coupling of order $\eps$.
+
+\paragraph{The cutoff under a conformal transformation.} The only object in the theory that breaks conformal invariance is the cutoff. An infinitesimal special conformal transformation is the vector field
+\[
+\xi_b(x)=2(b\cdot x)\,x-\abs x^2 b,\qquad b\in\R^d,
+\]
+and it rescales lengths near $x$ by the factor $1+2b\cdot x$. Applied to the theory, it replaces the uniform cutoff length $1$ by the position-dependent length $1+2b\cdot x$. For any infinitesimal conformal transformation $\xi$ and interaction $V$ we collect in one expression $\cK_\xi(V)$ the change of $V$ under $\xi$ and the change of the effective action caused by the change of the cutoff (Section~\ref{sec:defect}):
+\[
+\cK_\xi(V)=\delta_\xi V-\tfrac12\Delta_{\Omega u_\xi}V-\tfrac12\bigl(\partial V,\Omega u_\xi\,\partial V\bigr),\qquad u_{\xi_b}(x,y)=b\cdot(x+y)\,u(x-y).
+\]
+The statement $\cK_\xi(H_*)=0$ is the conformal Ward identity at the level of the effective action. For translations and rotations it holds because $H_*$ is invariant under them. For dilations it is the fixed point equation in differential form.
+
+\paragraph{Why the defect vanishes.} Put $\Sigma_b=\cK_{\xi_b}(H_*)$. Three facts determine it.
+\begin{enumerate}[label=(\alph*)]
+\item $\Sigma_b$ is translation invariant. Translating $\xi_b$ adds to it a dilation, a rotation and a translation, whose defects vanish.
+\item The defect is transported covariantly by the renormalization group. Linearizing this statement at the fixed point gives
+\[
+DR_\gamma(H_*)\,[\Sigma_b]=\gamma\,\Sigma_b ,
+\]
+because the rescaling by $\gamma$ multiplies $\xi_b$ by $\gamma$.
+\item $\Sigma_b$ is a translation invariant perturbation which transforms as a vector. This sector contains no relevant or marginal direction: the candidate $\psi\Omega\partial_\mu\psi$ is a total derivative and vanishes identically as an interaction, and a local quartic term without derivatives has the wrong parity. So $DR_\gamma(H_*)$ contracts the sector by about $\gamma^{-1/2}$.
+\end{enumerate}
+A contraction has no eigenvalue $\gamma>1$. Hence $\Sigma_b=0$. In the physics literature, scale invariance has been argued to imply conformal invariance when there is no integrated vector operator of scaling dimension $-1$ \cite{DTW,DTW2}. Here the absence of such an operator becomes a norm estimate, because the linearization at $H_*$ is a small perturbation of the linearization at zero.
+
+\paragraph{From the effective action to correlation functions.} We add sources for the field, follow them through the renormalization group, and obtain from $\cK_\xi(H_*)=0$ a Ward identity for the correlation functions with a cutoff. In the scaling limit the extra terms disappear; for $d\le2$ this uses the parity of the source terms under $x\mapsto-x$. Finally, the Ward identity for $\xi_b$ is integrated to finite transformations. The inversion $x\mapsto x/\abs x^2$ turns $\xi_b$ into a constant vector field, so this step is elementary.
+
+\subsection{Related work}
+
+Giuliani, Mastropietro and Rychkov \cite{GMR} constructed the fixed point of the present model, proved that it is analytic in $\eps$, and discussed its expected conformal invariance. In the sequel \cite{GMRS}, written with Scola, the authors computed the exponents of the field and density correlations, showed that the response functions are invariant under dilations by integer powers of the step, and constructed almost-scaling operators. Greenblatt \cite{Greenblatt} constructed a fixed point of the Polchinski flow of this model that is invariant under all dilations; he does not treat correlation functions, and he mentions their dependence on the cutoff and their conformal invariance as further problems. Conformal covariance within Wilson's renormalization group was studied by Sch\"afer \cite{Schafer}. For the long-range Ising model, conformal invariance was derived to all orders in the $\eps$-expansion in \cite{PRVZ}. Rigorous results on critical exponents of long-range $O(n)$ models are in \cite{Slade,LSW}, and a $p$-adic analogue with an anomalous dimension is constructed in \cite{ACG}. We are not aware of an earlier proof, for the model of this paper, of the existence of the scaling limits of the $n$-point functions, of their conformal covariance, or of their independence of the cutoff.
+
+\subsection{Organization}
+
+Section~\ref{sec:setting} fixes the cutoffs, the spaces of interactions and the scaling estimates. Section~\ref{sec:gauss} contains the expansion of Gaussian Grassmann integrals. Section~\ref{sec:fixed} constructs the fixed point. Section~\ref{sec:defect} proves $\cK_\xi(H_*)=0$. Section~\ref{sec:corr} constructs the correlation functions, Section~\ref{sec:conf} proves conformal covariance, and Section~\ref{sec:univ} proves independence of the cutoff and non-triviality. Section~\ref{sec:gmr} relates $H_*$ to the fixed point of \cite{GMR}. Appendix~\ref{app:code} describes accompanying computer checks. The proofs use no result from the literature beyond standard facts of analysis; Section~\ref{sec:gmr} is the exception, since it compares with a theorem of \cite{GMR}.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Cutoffs}
+
+We use the convention $\hat f(q)=\int f(x)e^{-iq\cdot x}\,dx$.
+
+\begin{definition}\label{def:cutoff}
+The class $\cU$ consists of families $u=u_\eps$, $\abs\eps\le\eps_1$, of smooth radial functions $\R^d\to\R$ such that
+\begin{itemize}
+\item[(U1)] $\int_0^\infty\rho^{d-2\Delta-1}\hat u_\eps(\rho)\,d\rho\ne0$ for all $\eps$, where $\hat u_\eps$ is regarded as a function of $\rho=\abs q$ and $\Delta=d/4-\eps/2$;
+\item[(U2)] $\hat u(0)=\int u=0$;
+\item[(U3)] there are $\sigma\in(0,1]$, $\kappa>0$ and constants $C_\alpha$ with $\abs{\partial^\alpha u_\eps(x)}\le C_\alpha e^{-4\kappa\abs x^\sigma}$ for all $x$ and $\eps$, and $e^{4\kappa\abs x^\sigma}\partial^\alpha u_\eps(x)$ depends continuously on $\eps$, uniformly in $x$.
+\end{itemize}
+\end{definition}
+
+We usually omit the index $\eps$. The number $\kappa$ in (U3) may be decreased. Set $\Delta=d/4-\eps/2$ and, for $0\le s<t\le\infty$,
+\[
+P_{s,t}(x)=\int_s^t\frac{d\tau}{\tau}\,\tau^{2\Delta}u(\tau x).
+\]
+Below $\abs\eps$ is small and all constants are uniform in $\eps$.
+
+\begin{lemma}\label{lem:P}
+\begin{enumerate}[label=(\alph*)]
+\item $P_{s,t}(\lambda x)=\lambda^{-2\Delta}P_{\lambda s,\lambda t}(x)$ for $\lambda>0$.
+\item $P_{0,1}$ is smooth and $\hat P_{0,1}(q)=\abs q^{2\Delta-d}\chi_u(\abs q)$, where $\chi_u(r)=\int_r^\infty\rho^{d-2\Delta-1}\hat u(\rho)\,d\rho$ is real and rapidly decreasing.
+\item $P_{0,\infty}(x)=c_u\abs x^{-2\Delta}$ with a real constant $c_u\ne0$.
+\item For $s>0$, $\abs{\partial^\alpha P_{s,1}(x)}\le C_{\alpha,s}e^{-4\kappa\abs{sx}^\sigma}$. For $\abs x\ge1$, $\abs{\partial^\alpha P_{1,\infty}(x)}\le C_\alpha e^{-3\kappa\abs x^\sigma}$. As $x\to0$, $P_{1,\infty}(x)=O(\abs x^{-2\Delta})$.
+\item $\int P_{s,t}(x)\,dx=0$ for $0<s<t\le\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Substitute $\tau\to\tau/\lambda$. (b) We have $\hat P_{0,1}(q)=\int_0^1\tau^{2\Delta-d}\hat u(q/\tau)\,d\tau/\tau$; put $\rho=\abs q/\tau$. Smoothness follows from $\partial^\alpha P_{0,1}(x)=\int_0^1\tau^{2\Delta+\abs\alpha-1}(\partial^\alpha u)(\tau x)\,d\tau$ and $\Delta>0$. (c) The function $P_{0,\infty}$ is homogeneous of degree $-2\Delta$, and by (b) its Fourier transform is $\chi_u(0)\abs q^{-(d-2\Delta)}$, where $\chi_u(0)\ne0$ by (U1). Since $0<d-2\Delta<d$, the function $\abs q^{-(d-2\Delta)}$ is the transform of a positive multiple of $\abs x^{-2\Delta}$. (d) The first two bounds follow from (U3) by integrating in $\tau$, and the last from $P_{1,\infty}=P_{0,\infty}-P_{0,1}$. (e) For $s>0$ the integral over $x$ and $\tau$ converges absolutely; use (U2).
+\end{proof}
+
+The theory we study has the Gaussian covariance $\Omega_{ab}P_{0,1}(x-y)$.
+
+\begin{remark}\label{rem:GMRcutoff}
+Let $\chi:[0,\infty)\to\R$ be of a Gevrey class $G^s$, $s>1$, equal to $1$ on $[0,\frac12]$ and to $0$ on $[1,\infty)$. Define $u$ by $\hat u(q)=-\abs q^{1-d/2-\eps}\chi'(\abs q)$. Then $u\in\cU$ with $\sigma=1/s$, $\chi_u=\chi$, and $\hat P_{0,1}(q)=\chi(\abs q)\abs q^{-d/2-\eps}$. This is the covariance of \cite{GMR,GMRS}; the bound in (U3) is the stretched exponential decay of Fourier transforms of compactly supported Gevrey functions, see \cite[Appendix A]{GMR}.
+\end{remark}
+
+\subsection{Interactions}
+
+For a finite set $X\subset\R^d$ let $\St(X)$ be the infimum of the lengths of trees connecting the points of $X$, additional vertices being allowed. Then
+\begin{itemize}
+\item[(S1)] $\abs{x-x'}\le\St(X)$ for $x,x'\in X$;
+\item[(S2)] $\St(X')\le\St(X)$ if $X'\subset X$;
+\item[(S3)] $\St(X\cup Y)\le\St(X)+\St(Y)+\abs{x-y}$ if $x\in X$, $y\in Y$;
+\item[(S4)] $\St(\{x_1+s(x-x_1):x\in X\})=s\,\St(X)$ for $x_1\in X$, $0\le s\le1$.
+\end{itemize}
+Put $w_\kappa(X)=e^{\kappa\St(X)^\sigma}$ and $\varpi_\rho(z)=e^{\rho\abs z^\sigma}$. Since $t\mapsto t^\sigma$ is subadditive, $w_\kappa(X\cup Y)\le w_\kappa(X)w_\kappa(Y)e^{\kappa\abs{x-y}^\sigma}$ for $x\in X$, $y\in Y$.
+
+Fix $m\in\{2,3,4\}$. A \emph{kernel with $l$ legs} is a distribution $V_l$ on $(\R^d)^l$ with $(\C^N)^{\otimes l}$ indices, antisymmetric under simultaneous permutations of points and indices, which can be written as
+\begin{equation}\label{eq:kernel}
+V_l[F]=\sum_{a,\alpha}\int M_{a,\alpha}(dx)\,\partial^\alpha F_a(x),\qquad \alpha=(\alpha_1,\dots,\alpha_l),\ \abs{\alpha_i}\le m,
+\end{equation}
+with locally finite complex measures $M_{a,\alpha}$. It stands for the functional
+\[
+V_l(\psi)=\sum_{a,\alpha}\int M_{a,\alpha}(dx)\,\partial^{\alpha_1}\psi_{a_1}(x_1)\cdots\partial^{\alpha_l}\psi_{a_l}(x_l).
+\]
+A kernel without legs is a constant. A \emph{functional} $V$ is a sequence $(V_l)_{l\ge0}$. Let $Q(z)$ be the unit cube centred at $z$. The following norms are infima over all representations \eqref{eq:kernel}. For $\rho\ge0$,
+\[
+\norm{V_l}_\rho=\inf_M\max_i\sup_{z\in\R^d}\varpi_\rho(z)^{-1}\sum_{a,\alpha}\int_{x_i\in Q(z)}w_\kappa(x)\,\abs{M_{a,\alpha}}(dx),
+\]
+and $\norm{V_l}=\norm{V_l}_0$ (the \emph{uniform norm}). For a finite set $X\ne\emptyset$,
+\[
+\abs{V_l}_X=\inf_M\sum_{a,\alpha}\int w_\kappa(x\cup X)\,\abs{M_{a,\alpha}}(dx),\qquad\abs{V_0}_X=\abs{V_0}\,w_\kappa(X).
+\]
+Here $w_\kappa(x\cup X)$ refers to the set of points $x_1,\dots,x_l$ and those of $X$. For $h>0$ let $\norm V_h=\sum_{l\ge1}h^l\norm{V_l}$, similarly $\norm V_{\rho,h}$, and $\abs V_X=\sum_{l\ge0}h^l\abs{V_l}_X$. We say that the norms have \emph{parameters} $(m,\kappa,h)$. A functional with $\abs V_X<\infty$ is said to be \emph{anchored} at $X$. All these spaces are complete, being quotients of weighted spaces of measures by closed subspaces.
+
+\begin{lemma}\label{lem:extend}
+Suppose that $M$ represents the zero distribution, that the derivatives $\partial^\beta F$, $\abs{\beta_i}\le m$, are continuous, and that $\int\sup_{\abs\eta\le1}\sum_\beta\abs{\partial^\beta F(x+\eta)}\,\abs{M_{a,\alpha}}(dx)<\infty$. Then the right side of \eqref{eq:kernel} vanishes. Hence $V_l[F]$ is well defined for such $F$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi\in C_c^\infty$ equal $1$ near $0$, let $\rho_\delta$ be a mollifier and $F_{R,\delta}=(\chi(\cdot/R)F)*\rho_\delta$. Then $V_l[F_{R,\delta}]=0$. Let $\delta\to0$ and then $R\to\infty$, and use dominated convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:invrep}
+Let $V_l$ be translation invariant with $\norm{V_l}_\rho<\infty$ for some $\rho\in[0,1]$. Then $V_l$ has a translation invariant representation $M$ with $\sum_{a,\alpha}\int_{x_i\in Q(z)}w_\kappa\abs{M_{a,\alpha}}\le C\norm{V_l}_\rho$. For translation invariant $M$ this integral does not depend on $i$ and $z$.
+\end{lemma}
+
+\begin{proof}
+Take $\chi\in C_c^\infty([-1,1]^d)$ with $\sum_{n\in\Z^d}\chi(\cdot-n)=1$ and put $v[F]=V_l[\chi(x_1)F]$. By the Leibniz rule $v$ has a representation $M_v$ with $\sum\int w_\kappa\abs{M_v}\le C\norm{V_l}_\rho$. By translation invariance $V_l[\chi(x_1-n-a)F]=v[F(\cdot+n+a)]$, where $F(\cdot+y)$ means that all points are shifted by $y$. Summing over $n$ and averaging over $a\in[0,1]^d$ gives $V_l[F]=\int_{\R^d}v[F(\cdot+y)]\,dy$. Thus $M=\int\tau_yM_v\,dy$, where $\tau_y$ is translation by $y$, represents $V_l$, and $\int_{x_i\in Q(z)}w_\kappa\abs M\le\int w_\kappa\abs{M_v}$. The last statement is clear from the invariance of $w_\kappa$ and of the measure.
+\end{proof}
+
+For translation invariant kernels we therefore use the equivalent norm obtained by taking the infimum over translation invariant representations only, and denote it again by $\norm{V_l}$. After averaging over $O(d)$ and antisymmetrizing, the representation may be assumed covariant under $O(d)$ and antisymmetric, at the cost of a constant depending only on $d$ and $m$.
+
+\begin{definition}
+$\cB=\cB_{m,\kappa,h}$ is the space of functionals $V=(V_l)_{l\ge2,\ l\ \mathrm{even}}$ with $\norm V_h<\infty$ which are invariant under translations, under $\psi(x)\mapsto\psi(Rx)$ for $R\in O(d)$, and under $\mathrm{Sp}(N)$. We call its elements \emph{interactions}.
+\end{definition}
+
+The basic local interactions are
+\[
+\cO_2=\int\psi\Omega\psi\,dx,\qquad\cO_4=\int(\psi\Omega\psi)^2\,dx,\qquad\psi\Omega\psi=\sum_{a,b}\Omega_{ab}\psi_a\psi_b.
+\]
+For a translation invariant kernel with a translation invariant representation put $t_a=\int_{x_1\in Q(0)}M_{a,0}(dx)$. These numbers do not depend on the representation, since $t_a\int\chi^l=\lim_{R\to\infty}R^{-d}V_l[e_a\prod_i\chi(x_i/R)]$ for $\chi\in C_c^\infty(\R^d)$, where $e_a$ is the basis vector with indices $a$. The \emph{local part} of $V_l$ is $\sum_at_a\int\psi_{a_1}(x)\cdots\psi_{a_l}(x)\,dx$.
+
+\begin{lemma}\label{lem:localpart}
+If $V_l$ is also $\mathrm{Sp}(N)$ invariant, its local part is a multiple of $\cO_2$ for $l=2$ and of $\cO_4$ for $l=4$.
+\end{lemma}
+
+\begin{proof}
+Put $n_i=\psi_{2i-1}\psi_{2i}$. The diagonal matrices $\mathrm{diag}(s_1,s_1^{-1},s_2,s_2^{-1},\dots)$ belong to $\mathrm{Sp}(N)$, so an invariant monomial contains both of $\psi_{2i-1},\psi_{2i}$ or none. The invariants of degrees $2$ and $4$ therefore have the form $\sum c_in_i$ and $\sum_{i<j}c_{ij}n_in_j$. Since $\mathrm{Sp}(N)$ contains all permutations of the pairs, the coefficients are all equal. Finally $\psi\Omega\psi=2\sum_in_i$.
+\end{proof}
+
+Consequently every $V\in\cB$ has a unique decomposition $V=\nu\cO_2+\lambda\cO_4+\Irr V$, where the local parts of $\Irr V$ with two and four legs vanish, and $\abs\nu h^2+\abs\lambda h^4+\norm{\Irr V}_h\le C\norm V_h$ with $C$ independent of $h$.
+
+\subsection{Rescaling}
+
+For $\gamma>0$ let $(D_\gamma V)(\psi)=V\bigl(\gamma^{-\Delta}\psi(\cdot/\gamma)\bigr)$, that is, $(D_\gamma V)_l[F]=\gamma^{-l\Delta}V_l[F(\cdot/\gamma)]$. Then $D_\gamma\cO_2=\gamma^{d-2\Delta}\cO_2$, $D_\gamma\cO_4=\gamma^{2\eps}\cO_4$, and $D_\gamma$ commutes with $\Irr$.
+
+\begin{definition}
+$\cW$ is the space of families $\Sigma=(\Sigma_b)_{b\in\R^d}$, linear in $b$, where each $\Sigma_b=(\Sigma_{b,l})_{l\ge2,\ l\ \mathrm{even}}$ is invariant under translations and $\mathrm{Sp}(N)$, and $\Sigma_b(\psi(R\,\cdot))=\Sigma_{Rb}(\psi)$ for $R\in O(d)$. Its norm is $\norm\Sigma_h=\sup_{\abs b\le1}\norm{\Sigma_b}_h$.
+\end{definition}
+
+The following estimates contain all the power counting of the paper.
+
+\begin{lemma}\label{lem:scaling}
+Let $\abs\eps\le\frac1{100}$, $\gamma^\sigma\ge4$, $\gamma^{-\Delta}\le\frac18$ and $\kappa'\le2\kappa$. Below, norms on the left have parameters $(m,\kappa',2h)$, norms on the right have parameters $(m,\kappa,h/2)$, and $C$ does not depend on $\gamma$ or $h$.
+\begin{enumerate}[label=(\alph*)]
+\item If $Y\in\cB$, then $\norm{D_\gamma Y}\le C\gamma^{d-2\Delta}\norm Y$. If moreover $Y=\Irr Y$, then $\norm{D_\gamma Y}\le C\gamma^{-1/2+3\abs\eps}\norm Y$.
+\item If $\Sigma\in\cW$, then the two-leg part of $\Sigma$ vanishes and $\norm{D_\gamma\Sigma}\le C\gamma^{-1/2+3\abs\eps}\norm\Sigma$.
+\item If $Y$ is anchored at $X$ and has only kernels with $l\ge l_0$ legs, $l_0\in\{1,2,3\}$, then $\abs{D_\gamma Y}_{X/\gamma}\le C\gamma^{-l_0\Delta}e^{-\frac\kappa2\St(X)^\sigma}\abs Y_X$, where $X/\gamma=\{x/\gamma:x\in X\}$.
+\item If moreover $X=\{x_0\}$ and $Y_l[c]=0$ for all constant $c$ and all $l$ (that is, $Y$ vanishes on constant fields), then $\abs{D_\gamma Y}_{X/\gamma}\le C\gamma^{-l_0\Delta-1}\abs Y_X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A representation of $(D_\gamma V)_l$ is obtained from one of $V_l$ by multiplying $M_{a,\alpha}$ by $\gamma^{-l\Delta-\abs\alpha}$, where $\abs\alpha=\sum_i\abs{\alpha_i}$, and taking the image under $x\mapsto x/\gamma$. For translation invariant kernels the mass with $x_1$ in a unit cube acquires in addition the volume $\gamma^d$; for anchored kernels there is no such factor. Since $\kappa'\gamma^{-\sigma}\le\kappa/2$, we have $w_{\kappa'}(x/\gamma)\le w_{\kappa/2}(x)$. Hence $\norm{(D_\gamma V)_l}\le\gamma^{d-l\Delta}\norm{V_l}$.
+
+\emph{Gain from Taylor expansion.} Let $p\in\{1,2\}$ and $\bar x=(x_1,\dots,x_1)$. For $\abs\alpha<p$ write
+\begin{align*}
+\partial^\alpha F(x)={}&\sum_{\abs\beta<p-\abs\alpha}\frac{(x-\bar x)^\beta}{\beta!}\,\partial^{\alpha+\beta}F(\bar x)\\
+&+\sum_{\abs\beta=p-\abs\alpha}\int_0^1ds\,c_\beta(s)\,(x-\bar x)^\beta\,\partial^{\alpha+\beta}F\bigl(\bar x+s(x-\bar x)\bigr),
+\end{align*}
+with bounded weights $c_\beta$. After integration against a translation invariant $M$, the first sum becomes $\sum_{\abs\delta<p}\int c_\delta\,\partial^\delta F(y,\dots,y)\,dy$. If this vanishes for all $F$, then $V_l$ has a representation with $\abs\alpha\ge p$ only, made of the original terms with $\abs\alpha\ge p$ and of the remainders. By (S1) the remainders have mass at most $Cl^2\St(x)^{p-\abs\alpha}\abs{M_{a,\alpha}}(dx)$, and by (S4) they sit at points whose $\St$ is not larger than $\St(x)$. Since $w_{\kappa'}(x/\gamma)\St(x)^p\le Cw_\kappa(x)$ uniformly in $\gamma$, we get $\norm{(D_\gamma V)_l}\le Cl^2\gamma^{d-l\Delta-p}\norm{V_l}$.
+
+(a) The first bound is clear, using $(2h)^l\gamma^{-l\Delta}=(h/2)^l(4\gamma^{-\Delta})^l$ and $4\gamma^{-\Delta}\le\frac12$. Let $Y=\Irr Y$ and take $M$ covariant under $O(d)$. For $l=4$ the condition with $p=1$ is $t_a=0$, so the exponent is $d-4\Delta-1=2\eps-1$. For $l=2$ the coefficient $c_\delta$ with $\delta=0$ is $t_a=0$, and the coefficients with $\abs\delta=1$ are vectors of $\R^d$ invariant under $O(d)$, hence zero. So $p=2$ is allowed and the exponent is $d-2\Delta-2=\frac d2+\eps-2\le-\frac12+\eps$. For $l\ge6$ no expansion is needed: $d-l\Delta\le d-6\Delta=-\frac d2+3\eps$. Summing over $l$ with the same factor $(4\gamma^{-\Delta})^l$, which also absorbs $l^2$, gives the claim.
+
+(b) By invariance under translations and $\mathrm{Sp}(N)$, the two-leg kernel of $\Sigma_b$ is $\Omega_{a_1a_2}v_b(x_1-x_2)$ with a distribution $v_b$. Antisymmetry gives $v_b(-r)=v_b(r)$. Covariance under $R=-1$ gives $v_b(-r)=v_{-b}(r)=-v_b(r)$. Hence $v_b=0$. The local coefficient $t_a(b)$ of the four-leg kernel is linear in $b$, and covariance under $R=-1$ gives $t_a(b)=t_a(-b)$, because no derivatives are involved. So $t_a(b)=0$ and $p=1$ applies. The terms with $l\ge6$ are treated as in (a).
+
+(c) Here $w_{\kappa'}\bigl((x\cup X)/\gamma\bigr)\le w_{\kappa/2}(x\cup X)=w_\kappa(x\cup X)e^{-\frac\kappa2\St(x\cup X)^\sigma}$, and $\St(x\cup X)\ge\St(X)$ by (S2). Sum over $l\ge l_0$.
+
+(d) For antisymmetric constants $c$, Lemma~\ref{lem:extend} gives $Y_l[c]=\sum_ac_a\int M_{a,0}(dx)$, so $\int M_{a,0}=0$. Expanding to first order around $(x_0,\dots,x_0)$, the constant term drops out and one is left with a remainder of mass at most $l\,\St(x\cup\{x_0\})\abs{M_{a,0}}$, which carries one derivative and hence a factor $\gamma^{-1}$, in addition to the terms of $Y_l$ that already carry derivatives. The factor $l$ is absorbed by $(4\gamma^{-\Delta})^{l-l_0}$.
+\end{proof}
+
+\section{Gaussian Grassmann integrals}\label{sec:gauss}
+
+Let $C_{ab}(x,y)=\Omega_{ab}P(x,y)$ with a smooth function $P(x,y)=P(y,x)$, and let $\mu_C$ be the Gaussian Grassmann integration with this covariance. Put
+\[
+E_CF(\psi)=\int F(\psi+\eta)\,d\mu_C(\eta)=e^{\frac12\Delta_C}F(\psi),\qquad\Delta_C=\sum_{a,b}\iint C_{ab}(x,y)\,\frac{\delta}{\delta\psi_b(y)}\frac{\delta}{\delta\psi_a(x)}\,dx\,dy,
+\]
+with left derivatives. In particular $E_C[\psi_a(x)\psi_b(y)]=\psi_a(x)\psi_b(y)+C_{ab}(x,y)$. Functionals may depend on finitely many further Grassmann parameters; ``even'' refers to the parity in all Grassmann variables. For even $V_1,\dots,V_n$ the truncated expectations are defined by $E_C\bigl(\prod_{i\in S}V_i\bigr)=\sum_\pi\prod_{B\in\pi}E^T_C(V_B)$, the sum being over the partitions of $S$, where $E^T_C(V_B)=E^T_C(V_{i_1};\dots;V_{i_r})$ for $B=\{i_1,\dots,i_r\}$.
+
+\subsection{The tree formula}
+
+Give each $V_i$ its own copy $\psi_i$ of the field, let $\Delta^{ii}$ be $\frac12\Delta_C$ acting on $\psi_i$, and for $i\ne j$ let
+$\Delta^{ij}=\sum_{a,b}\iint C_{ab}(x,y)\,\frac{\delta}{\delta\psi_{j,b}(y)}\frac{\delta}{\delta\psi_{i,a}(x)}$, which is symmetric in $i,j$. The following is the interpolation formula of Brydges--Kennedy and Abdesselam--Rivasseau \cite{BK,AR}; we recall the short proof.
+
+\begin{lemma}\label{lem:tree}
+For $n\ge2$,
+\[
+E^T_C(V_1;\dots;V_n)=\sum_T\int_{[0,1]^{n-1}}ds\Bigl[\prod_{e\in T}\Delta^e\Bigr]\exp\Bigl(\sum_i\Delta^{ii}+\sum_{i<j}\sigma_{ij}\Delta^{ij}\Bigr)\prod_iV_i(\psi_i)\Big|_{\psi_i=\psi},
+\]
+where $T$ runs over the trees on $\{1,\dots,n\}$, and $\sigma_{ij}=\sigma_{ij}(T,s)$ is the minimum of the $s_e$ along the path from $i$ to $j$ in $T$. With $\sigma_{ii}=1$ the matrix $(\sigma_{ij})$ is positive semidefinite.
+\end{lemma}
+
+\begin{proof}
+The $\Delta^{ii}$ commute with everything and may be absorbed into $V_i$. For $t\in[0,1]$ put $W_{\{i\}}(t)=V_i$, and for $\abs S\ge2$ define $W_S$ recursively by $W_S(0)=0$ and
+\[
+\dot W_S=\sum_{i<j\in S}\Delta^{ij}W_S+\sum_{\{A,B\}:\,S=A\sqcup B}\ \sum_{i\in A,\,j\in B}\Delta^{ij}(W_AW_B).
+\]
+Then $Z_S=\sum_\pi\prod_{B\in\pi}W_B$ satisfies $\dot Z_S=\sum_{i<j\in S}\Delta^{ij}Z_S$ and $Z_S(0)=\prod_{i\in S}V_i$. Hence $Z_S(1)=e^{\sum_{i<j}\Delta^{ij}}\prod V_i$, and therefore $W_S(1)$ is the truncated expectation. Duhamel's formula and induction on $\abs S$ give
+\[
+W_S(t)=\sum_T\int_{[0,t]^{\abs S-1}}ds\Bigl[\prod_{e\in T}\Delta^e\Bigr]\exp\Bigl(\sum_{i<j}(t-\mu_{ij})\Delta^{ij}\Bigr)\prod V_i,
+\]
+where $\mu_{ij}$ is the maximum of the $s_e$ along the path: the last merging time $s$ is the largest $s_e$, pairs inside $A$ collect $(s-\mu_{ij})+(t-s)$, and pairs split between $A$ and $B$ collect $t-s$. Put $t=1$ and replace $s_e$ by $1-s_e$. For positivity, $\sigma_{ij}=\int_0^1dt\,1[i\sim_tj]$, where $i\sim_tj$ means that $i$ and $j$ are connected by edges with $s_e\ge t$; this is an equivalence relation, so its indicator is a positive semidefinite matrix.
+\end{proof}
+
+\subsection{Norm bounds}
+
+Let $\gamma\ge1$. We assume the following two properties of $P$, where $\abs\alpha,\abs\beta\le4$.
+\begin{itemize}
+\item[(G)] There are vectors $f_\alpha(x)$, $g_\beta(y)$ in a Hilbert space, of norm at most $\gr$, with $\partial_x^\alpha\partial_y^\beta P(x,y)=\langle f_\alpha(x),g_\beta(y)\rangle$.
+\item[(D)] $\displaystyle\cc=\max_{\alpha,\beta}\sum_{n\in\Z^d}\sup_{x-y\in n+[-1,1]^d}\abs{\partial_x^\alpha\partial_y^\beta P(x,y)}\,e^{3\kappa\abs{(x-y)/\gamma}^\sigma}<\infty$.
+\end{itemize}
+Both hold for the single step covariance $g_\gamma=P_{1/\gamma,1}$. Indeed, put $\bar\chi_u(r)=2\sup_{\rho\ge r}\abs{\chi_u(\rho)}$. Then $\hat g_\gamma(q)=\abs q^{2\Delta-d}(\chi_u(\abs q)-\chi_u(\gamma\abs q))$ satisfies $\abs{\hat g_\gamma(q)}\le\abs q^{2\Delta-d}\bar\chi_u(\abs q)$. Taking for $f_\alpha$ and $g_\beta$ the vectors built from $\abs{\hat g_\gamma}^{1/2}$ and $\operatorname{sgn}(\hat g_\gamma)\abs{\hat g_\gamma}^{1/2}$ we see that (G) holds with $\gr^2=\max_{\abs\alpha\le4}\int\abs q^{2\Delta-d+2\abs\alpha}\bar\chi_u(\abs q)\,dq/(2\pi)^d$, \emph{independently of $\gamma$}; and (D) follows from Lemma~\ref{lem:P}(d), with $\cc$ bounded when $\gamma$ stays in a compact interval.
+
+\begin{lemma}\label{lem:gram}
+Let $(\sigma_{ij})$ be positive semidefinite with $\sigma_{ii}=1$, and let the fields $\eta_i$ have covariance $\sigma_{ij}C_{ab}(x,y)$. Under \textup{(G)}, $\bigl\lvert\bigl\langle\prod_{p=1}^{2n}\partial^{\alpha_p}\eta_{i_p,a_p}(x_p)\bigr\rangle\bigr\rvert\le\gr^{2n}$.
+\end{lemma}
+
+\begin{proof}
+The matrix $\Omega$ couples only the indices $2r-1$ and $2r$. So the Pfaffian either vanishes or equals, up to sign, the determinant of an $n\times n$ matrix with entries $\sigma_{i_pi_{p'}}\delta_{r_pr_{p'}}\langle f_{\alpha_p}(x_p),g_{\alpha_{p'}}(x_{p'})\rangle$, where $p$ runs over the fields with odd index, $p'$ over those with even index, and $r_p$ labels the pair. Write $\sigma_{ij}=\langle v_i,v_j\rangle$ with unit vectors $v_i$. The entries are scalar products of vectors $v_{i_p}\otimes e_{r_p}\otimes f_{\alpha_p}(x_p)$ and $v_{i_{p'}}\otimes e_{r_{p'}}\otimes g_{\alpha_{p'}}(x_{p'})$, and the Gram--Hadamard inequality applies.
+\end{proof}
+
+\begin{proposition}\label{prop:bounds}
+Assume \textup{(G)}, \textup{(D)} and $h\ge16\gr$. Inputs have parameters $(m,\kappa,h)$ and outputs have radius $h/2$. Constants do not depend on $h$ or $\gamma$.
+\begin{enumerate}
+\item $\norm{E_CV}_{h/2}\le\norm V_h$, with the same weight $w_\kappa(x)$ for the output; likewise for $\norm\cdot_\rho$ and $\abs\cdot_X$.
+\end{enumerate}
+In \textup{(ii)--(iv)} let $n\ge2$, $\kappa'\le2\kappa$, $\gamma^\sigma\ge4$, and give the output the weight $w_{\kappa'}(x/\gamma)$, which for anchored functionals means $w_{\kappa'}((x\cup X)/\gamma)$.
+\begin{enumerate}[resume]
+\item $\displaystyle\frac1{n!}\norm{E^T_C(V_1;\dots;V_n)}_{h/2}\le\frac1{n(n-1)}\Bigl(\frac{64\,\cc}{h^2}\Bigr)^{n-1}\prod_{i=1}^n\norm{V_i}_h$.
+\item Suppose that the $V_i$ with $i\in I$ are bounded only in $\norm\cdot_{\rho_i}$, where $\rho=\sum_{i\in I}\rho_i\le\frac\kappa2\gamma^{-\sigma}$ and $\rho\le 1$. Then \textup{(ii)} holds with $\norm\cdot_\rho$ for the output, $\norm{V_i}_{\rho_i,h}$ for $i\in I$, and an extra factor $C^{\abs I+1}$.
+\item Suppose that $V_i$, $i\in A\ne\emptyset$, are anchored at $X_i$ and the others are bounded in $\norm\cdot$. Then the output, including its constant term, is anchored at $X=\bigcup_{i\in A}X_i$, and
+\[
+\frac1{n!}\abs{E^T_C(V_1;\dots;V_n)}_X\le\frac{e^{-c_\gamma\St(X)^\sigma}}{n(n-1)}\Bigl(\frac{64\,\cc}{h^2}\Bigr)^{n-1}\prod_{i\in A}\abs{V_i}_{X_i}\prod_{i\notin A}\norm{V_i}_h,\qquad c_\gamma=\frac\kappa4\gamma^{-\sigma}.
+\]
+If one factor with $i\notin A$ is bounded only in $\norm\cdot_\rho$, the same holds without the exponential, with a constant depending on a bounded set containing $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The formulas below define distributions which do not depend on the chosen representations: pairing with a test function and fixing the variables of all factors but one leaves a function to which Lemma~\ref{lem:extend} applies.
+
+(i) Each leg of $V_l$ either stays external or enters a Pfaffian, bounded by Lemma~\ref{lem:gram}. By (S2) the weight does not increase, and $\sum(h/2)^{\#\mathrm{ext}}\gr^{\#\mathrm{int}}=(h/2+\gr)^l\le h^l$.
+
+(ii) Fix a tree $T$ in Lemma~\ref{lem:tree} with vertex degrees $\mathsf d_1,\dots,\mathsf d_n$. The vertex $i$ chooses $\mathsf d_i$ legs for the lines of $T$, in at most $l_i!/(l_i-\mathsf d_i)!$ ways. Its other legs are external or enter the Pfaffian, which gives a factor at most $H^{l_i-\mathsf d_i}$ with $H=h/2+\gr$. To integrate over the positions, fix an external leg in a cube $Q(z)$, let $r$ be its vertex, and take $r$ as the root of $T$. By (S3) and subadditivity,
+\[
+w_{\kappa'}\bigl(x_{\mathrm{ext}}/\gamma\bigr)\le\prod_iw_{\kappa'}\bigl(x^{(i)}/\gamma\bigr)\prod_{(x,y)\in T}e^{\kappa'\abs{(x-y)/\gamma}^\sigma},\qquad w_{\kappa'}\bigl(x^{(i)}/\gamma\bigr)\le w_{\kappa/2}\bigl(x^{(i)}\bigr),
+\]
+where $x^{(i)}$ are the points of the vertex $i$. Integrate from the leaves to the root. When a vertex $c$ is joined by its leg $y$ to the leg $x$ of its parent,
+\begin{align*}
+&\int w_\kappa\abs{M_c}(dx^{(c)})\,\abs{\partial\partial P(x,y)}\,e^{2\kappa\abs{(x-y)/\gamma}^\sigma}\\
+&\qquad\le\sum_{n'\in\Z^d}\sup_{y\in Q(x+n')}\Bigl(\abs{\partial\partial P(x,y)}\,e^{2\kappa\abs{(x-y)/\gamma}^\sigma}\Bigr)\sup_z\int_{y\in Q(z)}w_\kappa\abs{M_c}\le\cc\,\norm{V_{c}},
+\end{align*}
+and the root contributes $\norm{V_r}$. Hence
+\[
+\norm{E^T_C}_{h/2}\le\cc^{n-1}\sum_T\prod_i\phi_i(\mathsf d_i),\qquad\phi_i(j)=\sum_l\norm{V_{i,l}}\frac{l!}{(l-j)!}H^{l-j}.
+\]
+There are $(n-2)!/\prod(\mathsf d_i-1)!$ trees with the given degrees. Insert $1=t^{-2(n-1)}\prod_it^{\mathsf d_i}$ and use
+\[
+\sum_{j\ge1}\frac{t^j\phi_i(j)}{(j-1)!}=\sum_l\norm{V_{i,l}}\,l\,t\,(H+t)^{l-1}\le\sum_l\norm{V_{i,l}}\,(H+2t)^l.
+\]
+With $t=h/8$ we have $H+2t\le h$, and (ii) follows.
+
+(iii) If the vertex $c$ has only a bound in $\norm\cdot_{\rho_c}$, its integral is bounded by $\cc\norm{V_c}_{\rho_c}$ times $\varpi_{\rho_c}(x+n')$. The point $x+n'$ is within the sum of the sizes $\St(x^{(i)})$ and of the line lengths along the path from the root, plus a constant, of $z$. So $\varpi_{\rho_c}(x+n')\le C\varpi_{\rho_c}(z)\prod w_{\rho_c}(x^{(i)})\prod e^{\rho_c\abs{\cdot}^\sigma}$, the last product running over the lines of the path and over $\abs{n'}$. Since $\kappa/2+\rho\le\kappa$ and $(2\kappa\gamma^{-\sigma}+2\rho)\le3\kappa\gamma^{-\sigma}$, the extra weights are absorbed by the slack in the vertex weights and in (D).
+
+(iv) Take a vertex in $A$ as the root and use its total mass. Another vertex in $A$, joined as a child, is integrated using $\sup\abs{\partial\partial P}e^{\dots}\le\cc$. The graph made of minimal trees on the sets $x^{(i)}\cup X_i$, $i\in A$, on the sets $x^{(i)}$, $i\notin A$, and of the lines of $T$ connects all points and all of $X$. Hence the same splitting of the weight applies. It leaves unused at least $w_{\kappa/2}$ at each vertex and $e^{-\kappa\abs{(x-y)/\gamma}^\sigma}$ on each line, whose product is at most $e^{-c_\gamma\St(X)^\sigma}$. The last statement is proved as (iii), the position of the root being confined by $X$.
+\end{proof}
+
+Let $T_C(V)=\sum_{n\ge1}\frac1{n!}E^T_C(V;\dots;V)$; this is $\log E_C(e^V)$. For functionals with a uniform norm we omit the constant term, for anchored functionals we keep it. By Proposition~\ref{prop:bounds}, for $\norm V_h\le h^2/(128\,\cc)$ the series converges, $T_C$ is analytic, and, with output weight $w_{\kappa'}(x/\gamma)$,
+\begin{equation}\label{eq:Tbounds}
+\begin{gathered}
+\norm{T_CV-E_CV}_{h/2}\le\frac{C\cc}{h^2}\norm V_h^2,\qquad DT_C(V)[Y]=\sum_{n\ge0}\frac1{n!}E^T_C(Y;V;\dots;V),\\
+\norm{DT_C(V)[Y]-E_CY}_{h/2}\le\frac{C\cc}{h^2}\norm V_h\norm Y_h.
+\end{gathered}
+\end{equation}
+The analogous bounds hold for anchored $Y$ and for $\norm\cdot_\rho$.
+
+\subsection{Identities}
+
+\begin{proposition}\label{prop:identities}
+Let $C,C'$ satisfy \textup{(G)} and \textup{(D)}, let $h$ be large compared with their Gram constants, and let $V$ be small. The following identities hold between kernels given by absolutely convergent series.
+\begin{enumerate}[label=(\alph*)]
+\item $T_C(T_{C'}V)=T_{C+C'}V$.
+\item $D_\lambda T_CV=T_{C^{(\lambda)}}D_\lambda V$, where $C^{(\lambda)}(x,y)=\lambda^{2\Delta}C(\lambda x,\lambda y)$. In particular $D_\lambda T_{\Omega P_{s,t}}=T_{\Omega P_{\lambda s,\lambda t}}D_\lambda$.
+\item For a smooth, rapidly decreasing, Grassmann-odd field $\varphi$ let $V(\cdot+\varphi)$ be the shifted functional. Then $T_C(V(\cdot+\varphi))=(T_CV)(\cdot+\varphi)$. Consequently, if $\partial_\varphi$ is the derivative in the direction $\varphi$, then $DT_C(V)[\partial_\varphi V]=\partial_\varphi(T_CV)$.
+\item Let $U(\psi)=\sum_p\theta_p\psi_{a_p}(X_p)$ with odd parameters $\theta_p$, and let $(CU)_b(y)=\sum_p\theta_pC_{a_pb}(X_p,y)$. Then
+\[
+T_C(V+U)-T_C(V)=U+\tfrac12E_C[U^2](0)+(T_CV)(\cdot+CU)-T_CV.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Consider first the space of kernels of finite total mass (no weight, any number of legs including zero), with a radius $r$ and the antisymmetrized product. It is a Banach algebra, $E_C$ is bounded from radius $r+\gr$ to radius $r$, and in it the identities for Gaussian integrals are those of finite-dimensional Grassmann algebras, integrated against measures. (a) Since $E_{C+C'}=E_CE_{C'}$, the definition of truncated expectations gives
+\[
+E^T_{C+C'}(V_1;\dots;V_n)=\sum_\pi E^T_C\bigl(E^T_{C'}(V_B):B\in\pi\bigr),
+\]
+the sum being over the partitions of $\{1,\dots,n\}$. This is the equality of the terms of degree $n$ in (a). (b) Change variables $\eta=\lambda^{-\Delta}\eta'(\cdot/\lambda)$. (c) $E_C$ commutes with translations of $\psi$. (d) A computation with exponentials $F=e^{K\cdot\psi}$, which generate all functionals, gives $E_C[e^{U(\eta)}F(\psi+\eta)]=E_C[e^{U(\eta)}]\,E_C[F(\psi+\eta+CU)]$. Apply this to $F=e^V$ and take logarithms; here $E_C[e^{U}]=e^{\frac12E_C[U^2]}$.
+
+To pass to a functional $V$ with finite uniform norm, choose a representation $M$ and let $V^L$ be given by the antisymmetrization of $M$ restricted to $x_1\in[-L,L]^d$. Then $V^L$ has finite total mass, $\norm{V^L}\le\norm V$, and after lowering the weight from $w_\kappa$ to $w_{\kappa/2}$ one has $\norm{V-V^L}_\rho\to0$ as $L\to\infty$ for every $\rho>0$. Each identity is a convergent series of multilinear identities, and each term is continuous by Proposition~\ref{prop:bounds}(iii). In (a) the inner expectations have a weaker decay, so the outer operation is taken with a smaller $\kappa$; this does not matter for an identity between distributions.
+\end{proof}
+
+\section{The fixed point}\label{sec:fixed}
+
+\paragraph{Choice of constants.} We fix $u\in\cU$ and $\kappa$. All norms have $m\in\{2,3,4\}$. We choose first $\gamma_0$ large, then $h=16\gr$, where $\gr$ depends only on $u$, and finally $\eps_0$ small. In the sequel $C$ denotes constants that do not depend on $\gamma_0$, $h$, $\eps$, and $C_\gamma$ constants that may depend on $\gamma_0$ and $h$ but not on $\eps$. Steps $\gamma$ lie in $[\gamma_0,\gamma_0^2]$; in the identities products up to $\gamma_0^6$ occur, and the $C_\gamma$ are uniform up to there.
+
+Let $g_\gamma=P_{1/\gamma,1}$, let $E_\gamma$ and $T_\gamma$ be $E_C$ and $T_C$ for $C=\Omega g_\gamma$, and define
+\[
+R_\gamma=D_\gamma T_\gamma .
+\]
+
+\begin{lemma}\label{lem:R}
+There is $\delta>0$ such that for $\gamma\in[\gamma_0,\gamma_0^4]$ the map $R_\gamma$ is analytic on $\{\norm V_h\le\delta\}\subset\cB_{m,\kappa,h}$, with values in $\cB_{m,2\kappa,2h}$ and $\norm{R_\gamma V}_{(m,2\kappa,2h)}\le C_\gamma\norm V_h$. For $\gamma,\gamma'\in[\gamma_0,\gamma_0^2]$ and $V$ small, $R_\gamma R_{\gamma'}V=R_{\gamma\gamma'}V$.
+\end{lemma}
+
+\begin{proof}
+The symmetries are preserved. The bound follows from \eqref{eq:Tbounds} with $\kappa'=2\kappa$ and Lemma~\ref{lem:scaling}(a): $D_\gamma$ turns the weight $w_{2\kappa}(x/\gamma)$ into $w_{2\kappa}(x)$. By Proposition~\ref{prop:identities}(b), $T_\gamma D_{\gamma'}=D_{\gamma'}T_C$ with $C=\Omega P_{1/(\gamma\gamma'),1/\gamma'}$, whose Gram constant is at most $\gamma'^{-\Delta}\gr$. Hence $R_\gamma R_{\gamma'}=D_{\gamma\gamma'}T_CT_{\gamma'}=D_{\gamma\gamma'}T_{\gamma\gamma'}$ by Proposition~\ref{prop:identities}(a).
+\end{proof}
+
+Write $V=\nu\cO_2+\lambda\cO_4+K$ with $K=\Irr V$. Up to constants, $E_\gamma\cO_2=\cO_2$ and $E_\gamma\cO_4=\cO_4+c_Ng_\gamma(0)\,\cO_2$, where $c_N$ depends only on $N$. Let $\cN_\gamma(V)=T_\gamma V-E_\gamma V$, and let $\beta_2(V),\beta_4(V)$ be the coefficients of $\cO_2$ and $\cO_4$ in the local parts of $E_\gamma K+\cN_\gamma(V)$. The equation $V=R_\gamma V$ is then equivalent to the system
+\begin{equation}\label{eq:system}
+\begin{aligned}
+K&=D_\gamma\Irr(E_\gamma K)+\Irr D_\gamma\cN_\gamma(V),\\
+\nu&=\gamma^{d-2\Delta}\bigl(\nu+c_Ng_\gamma(0)\lambda+\beta_2(V)\bigr),\\
+\lambda&=\gamma^{2\eps}\bigl(\lambda+\beta_4(V)\bigr).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:oneloop}
+Let $\gamma\in[\gamma_0,\gamma_0^2]$. The first equation of \eqref{eq:system} has a unique small solution $K=K(\nu,\lambda)$; it is analytic and $O(\nu^2+\lambda^2)$. The second then has a unique small solution $\nu=n(\lambda)=O(\lambda)$. With these, $\beta_4=Q_{\gamma,\eps}\lambda^2+O(\lambda^3)$, where
+\[
+Q_{\gamma,\eps}=b_N\int\bigl[(g_\gamma+L_\gamma)^2-L_\gamma^2\bigr]dx,\qquad L_\gamma=\sum_{j\ge1}\gamma^{4\eps j}P_{\gamma^{j-1},\gamma^j},\qquad b_N=-4(N-8),
+\]
+and $Q_{\gamma,\eps}=b_N\,c_u^2\,\abs{S^{d-1}}\ln\gamma+O(\eps)$. Here $\abs{S^0}=2$. The radius of analyticity and the constants are uniform in $\eps$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:bounds}(i) and Lemma~\ref{lem:scaling}(a), $\norm{D_\gamma\Irr E_\gamma K}_h\le C\gamma^{-1/2+3\abs\eps}\norm K_h\le\frac14\norm K_h$ for $\gamma_0$ large. The contraction principle and \eqref{eq:Tbounds} give $K(\nu,\lambda)$. Since $\gamma^{d-2\Delta}$ is large, the implicit function theorem gives $n(\lambda)$.
+
+Now $\nu=O(\lambda)$ and $K=O(\lambda^2)$. We compute the local part of the four-leg kernel of $E_\gamma K+\cN_\gamma(V)$ to second order. For a kernel $\ell(x-y)$ and a function of two independent fields let
+\[
+\Delta^{12}_\ell=\sum_{a,b}\iint\Omega_{ab}\,\ell(x-y)\,\frac{\delta}{\delta\psi_{2,b}(y)}\frac{\delta}{\delta\psi_{1,a}(x)}\,dx\,dy ;
+\]
+after applying such operators to $\cO_4(\psi_1)\cO_4(\psi_2)$ we set $\psi_1=\psi_2=\psi$. Write $g=g_\gamma$, $L=L_\gamma$.
+
+The second order part of $\cN_\gamma(V)$ consists of $\frac12E^T_\gamma(V;V)$ for $V=\nu\cO_2+\lambda\cO_4$. In it, the term with two lines between the two vertices is $\frac14\lambda^2(\Delta^{12}_g)^2\cO_4\cO_4$. The other contributions to four legs have a single line between the vertices (with a self-contraction at one vertex, or with one vertex $\cO_2$). Their local coefficients are proportional to $\int g=0$ (Lemma~\ref{lem:P}(e)).
+
+In $E_\gamma K$, the four-leg part of $K$ has no local part, the two-leg part contributes nothing, and the parts with eight or more legs are $O(\lambda^3)$. There remains one self-contraction in the six-leg part $K_6$. To second order, \eqref{eq:system} gives $K_6=D_\gamma\bigl(K_6+\frac12\lambda^2\Delta^{12}_g\cO_4\cO_4\bigr)$. Now $D_\gamma(\Delta^{12}_\ell\cO_4\cO_4)=\Delta^{12}_{\ell'}\cO_4\cO_4$ with $\ell'(r)=\gamma^{4\eps}\gamma^{2\Delta}\ell(\gamma r)$, and $\gamma^{2\Delta}g(\gamma r)=P_{1,\gamma}(r)$. Iterating,
+\[
+K_6=\tfrac12\lambda^2\,\Delta^{12}_L\cO_4\cO_4 ;
+\]
+the series defining $L$ converges in the norm because $\int\abs{P_{\gamma^{j-1},\gamma^j}}w_\kappa\le C_\gamma\gamma^{-(d-2\Delta)j}$. A self-contraction on one side of $\Delta^{12}_L\cO_4\cO_4$ leaves a kernel whose local coefficient is proportional to $\int L=0$. The contraction across is $\Delta^{12}_g\Delta^{12}_L\cO_4\cO_4$. Altogether, the relevant terms are
+\[
+\tfrac14\lambda^2\bigl[(\Delta^{12}_g)^2+2\Delta^{12}_g\Delta^{12}_L\bigr]\cO_4\cO_4=\tfrac14\lambda^2\bigl[(\Delta^{12}_{g+L})^2-(\Delta^{12}_L)^2\bigr]\cO_4\cO_4 .
+\]
+
+Both lines of $\Delta^{12}_\ell\Delta^{12}_{\ell'}\cO_4\cO_4$ join the same two points, so its local part is $\int\ell(r)\,\ell'(r)\,dr$ times $\int\Delta_\Omega^2\bigl[S(\psi_1(x))^2S(\psi_2(x))^2\bigr]dx$, with the notation introduced next. It remains to show that, with $\Delta_\Omega=\sum\Omega_{ab}\partial_{2,b}\partial_{1,a}$ and $S(\psi)=\psi\Omega\psi$ for Grassmann variables,
+\[
+\tfrac14\,\Delta_\Omega^2\bigl[S(\psi_1)^2S(\psi_2)^2\bigr]\Big|_{\psi_1=\psi_2=\psi}=b_N\,S(\psi)^2 .
+\]
+Put $\chi=\Omega\psi$. Then $\partial_aS=2\chi_a$ and $\partial_c\partial_aS^2=4\Omega_{ac}S-8\chi_a\chi_c$, and for even $A,B$ one has $\Delta_\Omega^2[A(\psi_1)B(\psi_2)]=-\sum\Omega_{ab}\Omega_{cd}(\partial_c\partial_aA)(\partial_d\partial_bB)$. Hence the left side is
+\[
+-\tfrac14\sum_{a,b,c,d}\Omega_{ab}\Omega_{cd}\,(4\Omega_{ac}S-8\chi_a\chi_c)(4\Omega_{bd}S-8\chi_b\chi_d).
+\]
+Using $\sum_a\Omega_{ab}\Omega_{ac}=\delta_{bc}$ and $\sum\Omega_{ab}\chi_a\chi_b=S$, the four terms of the product sum to $16NS^2$, $-32S^2$, $-32S^2$ and $-64S^2$, so the expression equals $-\frac14\cdot16(N-8)S^2$. This proves $\beta_4=Q_{\gamma,\eps}\lambda^2+O(\lambda^3)$.
+
+The dependence of $g$ and $L$ on $\eps$ through $\Delta$ and the factors $\gamma^{4\eps j}$ is Lipschitz, uniformly for $u$ in the class. It therefore suffices to evaluate the integral for $\Delta=d/4$ and the given $u=u_\eps$; the constant $c_u$ obtained in this way differs from the one at $\Delta=d/4-\eps/2$ by $O(\eps)$. Then $g+L=P_{1/\gamma,\infty}$, $L=P_{1,\infty}$ and $P_{1/\gamma,\infty}(x)=\gamma^{-d/2}P_{1,\infty}(x/\gamma)$. With $A(r)=\int_{\abs x>r}P_{1,\infty}^2$,
+\[
+\int_{\abs x>r}\bigl(P_{1/\gamma,\infty}^2-P_{1,\infty}^2\bigr)=A(r/\gamma)-A(r)\xrightarrow[r\to0]{}c_u^2\,\abs{S^{d-1}}\ln\gamma,
+\]
+because $P_{1,\infty}(x)=c_u\abs x^{-d/2}-P_{0,1}(x)$ with $P_{0,1}$ bounded.
+\end{proof}
+
+\begin{theorem}\label{thm:fixed}
+There are $\delta_1,\eps_0>0$ such that for $0<\abs\eps\le\eps_0$ and $\gamma\in[\gamma_0,\gamma_0^2]$ the map $R_\gamma$ has exactly two fixed points in $\{V\in\cB_{m,\kappa,h}:\norm V_h\le\delta_1\}$, namely $0$ and $H_*$. The interaction $H_*$ does not depend on $\gamma$ or $m$, satisfies $\norm{H_*}_{(m,2\kappa,2h)}\le C_\gamma\abs\eps$, and $H_*=\nu_*\cO_2+\lambda_*\cO_4+K_*$ with
+\[
+\lambda_*=\frac{\eps}{2(N-8)\,c_u^2\,\abs{S^{d-1}}}+O(\eps^2),\qquad\nu_*=O(\eps),\qquad\norm{K_*}=O(\eps^2).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:oneloop} a small fixed point is determined by a solution $\lambda$ of $(\gamma^{-2\eps}-1)\lambda=\beta_4=Q_{\gamma,\eps}\lambda^2+O(\lambda^3)$. The solution $\lambda=0$ gives $V=0$. Otherwise $\gamma^{-2\eps}-1=Q_{\gamma,\eps}\lambda+O(\lambda^2)$. Since $N\ne8$, $Q_{\gamma,0}\ne0$, and for small $\eps$ there is exactly one small solution. The formula for $\lambda_*$ follows from $\gamma^{-2\eps}-1=-2\eps\ln\gamma+O(\eps^2)$.
+
+\emph{Independence of the step.} Let $H^\gamma$ be the non-zero fixed point of $R_\gamma$ and $\gamma'\in[\gamma_0,\gamma_0^2]$. For small $\eps$ the interaction $R_{\gamma'}H^\gamma$ lies in the ball, and by Lemma~\ref{lem:R}
+\[
+R_\gamma R_{\gamma'}H^\gamma=R_{\gamma\gamma'}H^\gamma=R_{\gamma'}R_\gamma H^\gamma=R_{\gamma'}H^\gamma .
+\]
+Its quartic coupling is $\lambda+O(\eps^2)\ne0$, where $\lambda$ is that of $H^\gamma$. By uniqueness $R_{\gamma'}H^\gamma=H^\gamma$. So $H^\gamma$ is a non-zero fixed point of $R_{\gamma'}$, hence equals $H^{\gamma'}$. The norm bound follows from $H_*=R_\gamma H_*$ and Lemma~\ref{lem:R}. Finally, a representation with derivatives of order at most $2$ is also one with order at most $3$ or $4$, so the fixed point found for $m=2$ is a small non-zero fixed point for $m=3,4$.
+\end{proof}
+
+The leading coupling agrees with \cite[Eqs.\ (6.8)--(6.10)]{GMR}. The proof above works for any $h\ge16\gr$, with $\eps_0$ depending on $h$.
+
+\section{The conformal Ward identity at the fixed point}\label{sec:defect}
+
+A conformal Killing field of $\R^d$ is a vector field
+\[
+\xi(x)=a+Ax+sx+2(b\cdot x)x-\abs x^2b,
+\]
+with $a,b\in\R^d$, $s\in\R$ and an antisymmetric matrix $A$ (for $d=1$, $A=0$). Put $\sigma_\xi=\frac1d\operatorname{div}\xi=s+2b\cdot x$, and let $\xi_b(x)=2(b\cdot x)x-\abs x^2b$. The field transforms by $\delta_\xi\psi=\xi\cdot\nabla\psi+\Delta\sigma_\xi\psi$, and functionals by $(\delta_\xi V)(\psi)=\frac{d}{dt}V(\psi+t\,\delta_\xi\psi)\big|_{t=0}$. On kernels, $(\delta_\xi V)_l[F]=V_l\bigl[\sum_i(\xi(x_i)\cdot\nabla_{x_i}+\Delta\sigma_\xi(x_i))F\bigr]$.
+
+\begin{lemma}\label{lem:radial}
+For radial $P$,
+\[
+\bigl(\xi(x)\cdot\nabla_x+\xi(y)\cdot\nabla_y+\Delta\sigma_\xi(x)+\Delta\sigma_\xi(y)\bigr)P(x-y)=\tfrac12\bigl(\sigma_\xi(x)+\sigma_\xi(y)\bigr)\,[(r\partial_r+2\Delta)P](x-y).
+\]
+Consequently, for $P=P_{s,t}$ the left side equals $u_\xi^{(t)}(x,y)-u_\xi^{(s)}(x,y)$, where
+\[
+u^{(t)}_\xi(x,y)=\tfrac12\bigl(\sigma_\xi(x)+\sigma_\xi(y)\bigr)\,t^{2\Delta}u\bigl(t(x-y)\bigr),\qquad u_\xi^{(0)}=u_\xi^{(\infty)}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+One checks for each of the four types of fields that $(\xi(x)-\xi(y))\cdot(x-y)=\frac12(\sigma_\xi(x)+\sigma_\xi(y))\abs{x-y}^2$, and $\nabla_xP(x-y)=-\nabla_yP(x-y)=P'(r)(x-y)/r$. For the second statement use $(r\partial_r+2\Delta)\bigl[\tau^{2\Delta}u(\tau x)\bigr]=\tau\,\partial_\tau\bigl[\tau^{2\Delta}u(\tau x)\bigr]$.
+\end{proof}
+
+This is the infinitesimal form of the statement that a conformal transformation turns a uniform cutoff into a position-dependent one: $\frac12(\sigma_\xi(x)+\sigma_\xi(y))$ is the rate of change of the local cutoff length. Write $u_\xi=u^{(1)}_\xi$; for $\xi=\xi_b$ one has $u_\xi(x,y)=b\cdot(x+y)\,u(x-y)$.
+
+For a kernel $C$ define $(\partial V,C\,\partial V)$ by $\frac12\Delta_Ce^V=\bigl[\frac12\Delta_CV+\frac12(\partial V,C\,\partial V)\bigr]e^V$: it is the term with one line joining two copies of $V$. For an interaction $V$ let
+\begin{equation}\label{eq:K}
+\cK_\xi(V)=\delta_\xi V-\tfrac12\Delta_{\Omega u_\xi}V-\tfrac12\bigl(\partial V,\Omega u_\xi\,\partial V\bigr),
+\end{equation}
+and let $\cK^{(t)}_\xi$ be the same expression with $u_\xi^{(t)}$. For functionals with a finite uniform norm, $\cK_\xi(V)$ is considered modulo constants. It is linear in $\xi$.
+
+The coefficients of $\cK_\xi(V)$ grow polynomially. More precisely, $\cK_\xi$ is a continuous polynomial map from functionals with parameters $(m,\kappa,h)$ and finite uniform norm to functionals with parameters $(m+1,\kappa/2,h/2)$ and finite norm $\norm\cdot_\rho$, for every $\rho>0$. Indeed $\delta_\xi$ adds one derivative and a coefficient bounded by $C(1+\abs z)^2(1+\abs{x_i-z})^2$, and $u_\xi$ and its derivatives are bounded by $C(1+\abs x)(1+\abs{x-y})e^{-4\kappa\abs{x-y}^\sigma}$. The growth in $z$ is absorbed by $\varpi_\rho$, the growth in the relative coordinates and the number of legs by the loss in $\kappa$ and $h$.
+
+\begin{lemma}\label{lem:transport}
+Let $V$ be small.
+\begin{enumerate}[label=(\alph*)]
+\item For $0<s<1$ and $T=T_{\Omega P_{s,1}}$: $\ DT(V)\,[\cK_\xi(V)]=\cK_\xi^{(s)}(TV)$.
+\item $D_\gamma\cK_\xi^{(1/\gamma)}(V)=\cK_{\xi^\gamma}(D_\gamma V)$, where $\xi^\gamma(x)=\gamma^{-1}\xi(\gamma x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) is a change of variables. (a) Consider first $V$ of finite total mass, and let $E=E_{\Omega P_{s,1}}$. For any functional $F$,
+\[
+E\,\delta_\xi F=\delta_\xi EF+\tfrac12\Delta_{\Omega(u_\xi-u^{(s)}_\xi)}EF .
+\]
+Indeed $\delta_\xi$ is the derivation replacing $\psi$ by $\delta_\xi\psi$; the two sides differ by the terms in which it acts on a field that is then contracted, and by Gaussian integration by parts these add up to $\frac12\Delta$ with the covariance transformed by $\delta_\xi$ in both variables, which is $\Omega(u_\xi-u^{(s)}_\xi)$ by Lemma~\ref{lem:radial}. The operators $\Delta_C$ commute with $E$. Hence $E\mathfrak L=\mathfrak L^{(s)}E$, where $\mathfrak L=\delta_\xi-\frac12\Delta_{\Omega u_\xi}$ and $\mathfrak L^{(s)}=\delta_\xi-\frac12\Delta_{\Omega u_\xi^{(s)}}$. Now $\mathfrak Le^V=\cK_\xi(V)e^V$, and therefore
+\[
+E\bigl[\cK_\xi(V)\,e^V\bigr]=\mathfrak L^{(s)}Ee^V=\cK^{(s)}_\xi(TV)\,e^{TV},
+\]
+with constants kept in $TV$. Divide by $e^{TV}$ to obtain (a). For $V$ with finite uniform norm approximate by $V^L$ as in the proof of Proposition~\ref{prop:identities}; both sides converge in $\norm\cdot_\rho$ by Proposition~\ref{prop:bounds}(iii).
+\end{proof}
+
+\begin{theorem}\label{thm:ward}
+For every conformal Killing field $\xi$, $\cK_\xi(H_*)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Translations and rotations.} Here $\sigma_\xi=0$, so $u_\xi=0$ and $\cK_\xi(H_*)=\delta_\xi H_*=0$ by invariance.
+
+\emph{Dilations, $\xi(x)=x$.} For $s\in[\gamma_0^{-2},\gamma_0^{-1}]$ we have $R_{1/s}H_*=H_*$, that is, $V_s:=T_{\Omega P_{s,1}}H_*=D_sH_*$. Since $\partial_sP_{s,1}(x)=-s^{-1}s^{2\Delta}u(sx)$, the functional $V_s$ solves the flow equation
+\[
+-s\,\partial_sV_s=\tfrac12\Delta_{\Omega u_\xi^{(s)}}V_s+\tfrac12\bigl(\partial V_s,\Omega u_\xi^{(s)}\partial V_s\bigr),
+\]
+as one sees first for finite total mass, then integrates in $s$, removes the volume cutoff and differentiates again. On the other hand $V_s(\psi)=H_*(s^{-\Delta}\psi(\cdot/s))$, which gives $-s\,\partial_sV_s=\delta_\xi V_s$. Subtracting, $\cK_\xi^{(s)}(V_s)=0$. By Lemma~\ref{lem:transport}(b), $0=D_{1/s}\cK^{(s)}_\xi(V_s)=\cK_\xi(H_*)$.
+
+It remains to treat $\xi_b$. Put $\Sigma_b=\cK_{\xi_b}(H_*)$; it is linear in $b$.
+
+\emph{$\Sigma_b$ is translation invariant.} With $(\tau_cV)(\psi)=V(\psi(\cdot-c))$ one checks that $\tau_c\cK_\xi(V)=\cK_{\xi(\cdot+c)}(\tau_cV)$. Hence $\tau_c\Sigma_b=\cK_{\xi_b(\cdot+c)}(H_*)$. Now
+\[
+\xi_b(x+c)=\xi_b(x)+2(b\cdot c)\,x+2\bigl[(b\cdot x)c-(c\cdot x)b\bigr]+\xi_b(c).
+\]
+The last three terms are a dilation, a rotation and a translation, whose defects vanish.
+
+\emph{$\Sigma=(\Sigma_b)$ belongs to $\cW$.} By Theorem~\ref{thm:fixed}, $H_*$ has finite norm with parameters $(2,2\kappa,2h)$. Hence $\norm{\Sigma_b}_{\rho,h}<\infty$ with parameters $(3,\kappa,h)$ for every $\rho>0$, and Lemma~\ref{lem:invrep} gives $\norm{\Sigma_b}_h<\infty$. Invariance under $\mathrm{Sp}(N)$ is clear. For $R\in O(d)$ one has $\delta_{\xi_b}(\psi(R\,\cdot))=(\delta_{\xi_{Rb}}\psi)(R\,\cdot)$ and $u_{\xi_b}(x,y)=u_{\xi_{Rb}}(Rx,Ry)$, so $\Sigma_b(\psi(R\,\cdot))=\Sigma_{Rb}(\psi)$.
+
+\emph{The eigenvalue equation.} Apply Lemma~\ref{lem:transport}(a) with $V=H_*$ and $s=1/\gamma$, using $T_\gamma H_*=D_{1/\gamma}H_*$, then apply $D_\gamma$ and Lemma~\ref{lem:transport}(b). Since $\xi_b^\gamma=\gamma\,\xi_b$,
+\begin{equation}\label{eq:eigen}
+DR_\gamma(H_*)\,[\Sigma_b]=\cK_{\xi_b^\gamma}(H_*)=\gamma\,\Sigma_b .
+\end{equation}
+
+\emph{Contraction.} We have $DR_\gamma(H_*)\Sigma=D_\gamma E_\gamma\Sigma+D_\gamma\bigl(DT_\gamma(H_*)-E_\gamma\bigr)\Sigma$ and $E_\gamma\Sigma\in\cW$. By Lemma~\ref{lem:scaling}(b) and Proposition~\ref{prop:bounds}(i) the first term has norm at most $C\gamma^{-1/2+3\abs\eps}\norm\Sigma_h$. By \eqref{eq:Tbounds}, Lemma~\ref{lem:scaling}(a) and Theorem~\ref{thm:fixed} the second is at most $C_\gamma\abs\eps\,\norm\Sigma_h$. Taking $\gamma=\gamma_0$ large and then $\eps_0$ small, \eqref{eq:eigen} gives $\gamma_0\norm\Sigma_h\le\frac12\norm\Sigma_h$. As $\norm\Sigma_h<\infty$, it follows that $\Sigma=0$.
+\end{proof}
+
+\begin{remark}
+The danger in this argument would be a vector-valued perturbation on which $DR_\gamma$ has an eigenvalue close to $\gamma$. In the present model none exists: the two-leg terms vanish identically in $\cW$, and the least contracting terms are the quartic ones with one derivative, with exponent $2\eps-1$, and the sextic ones, with exponent $-\frac d2+3\eps$.
+\end{remark}
+
+\section{Correlation functions and their scaling limits}\label{sec:corr}
+
+\subsection{The flow of sources}
+
+Let $\theta_1,\dots,\theta_n$ be Grassmann parameters and $\theta_I$ the ordered product over $I\subset\{1,\dots,n\}$. A \emph{source} is a sum $U=\sum_{I\ne\emptyset}\theta_IU^I$, where $U^I$ is an anchored functional whose numbers of legs have the parity of $\abs I$; thus $U$ is even. Its anchor is $X_I=\bigcup_{p\in I}X_p$ for given finite sets $X_p$. For $\gamma\in[\gamma_0,\gamma_0^2]$ let
+\[
+\Lf_\gamma(U)=D_\gamma\bigl[T_\gamma(H_*+U)-T_\gamma(H_*)\bigr]=D_\gamma\sum_{r\ge1,\,s\ge0}\frac1{r!\,s!}\,E^T_\gamma\bigl(U^{;r};H_*^{;s}\bigr),
+\]
+with constants kept. Since $\theta_p^2=0$, only $r\le n$ occurs and no smallness of $U$ is needed; in particular $\eps_0$ does not depend on $n$. As $R_\gamma(H_*+U)=H_*+\Lf_\gamma(U)$, Proposition~\ref{prop:identities} gives $\Lf_\gamma\Lf_{\gamma'}=\Lf_{\gamma\gamma'}$. For $\Lambda\ge\gamma_0$ we define $\Lf_\Lambda$ by composing steps in $[\gamma_0,\gamma_0^2]$; the result does not depend on the factorization.
+
+The flow of sources that are linear in the field can be written in terms of $H_*$ alone.
+
+\begin{proposition}\label{prop:exact}
+Let $U_0=\sum_{p=1}^n\theta_p\,\psi_{a_p}(X_p)$. For every $\Lambda\ge\gamma_0$,
+\[
+\Lf_\Lambda(U_0)=\Lambda^{-\Delta}\sum_p\theta_p\psi_{a_p}(X_p/\Lambda)+\bigl[H_*(\cdot+\Phi_\Lambda)-H_*\bigr]+c_\Lambda,
+\]
+where $\Phi_{\Lambda,b}(y)=\Lambda^{-\Delta}\sum_p\theta_p\,\Omega_{a_pb}\,P_{1,\Lambda}(X_p/\Lambda-y)$ and $c_\Lambda$ is a constant quadratic in the $\theta_p$. The bracket is the functional $\psi\mapsto H_*(\psi+\Phi_\Lambda)-H_*(\psi)$, which contains the constant $H_*(\Phi_\Lambda)$.
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda=\gamma\in[\gamma_0,\gamma_0^2]$. By Proposition~\ref{prop:identities}(d) with $C=\Omega g_\gamma$,
+\[
+T_\gamma(H_*+U_0)-T_\gamma H_*=U_0+\tfrac12E_\gamma[U_0^2](0)+(T_\gamma H_*)(\cdot+CU_0)-T_\gamma H_* .
+\]
+Now $T_\gamma H_*=D_{1/\gamma}H_*$, and $D_\gamma\bigl[(D_{1/\gamma}H_*)(\cdot+\varphi)\bigr]=H_*\bigl(\cdot+\gamma^\Delta\varphi(\gamma\,\cdot)\bigr)$. Since $\gamma^\Delta g_\gamma(X-\gamma y)=\gamma^{-\Delta}P_{1,\gamma}(X/\gamma-y)$, the formula follows. Suppose it holds for $\Lambda$, and apply a further step $\gamma$. By Proposition~\ref{prop:identities}(c), $T_\gamma\bigl(H_*(\cdot+\Phi_\Lambda)\bigr)=(T_\gamma H_*)(\cdot+\Phi_\Lambda)$, and (d), applied with the interaction $H_*(\cdot+\Phi_\Lambda)$ and the linear source $U'=\Lambda^{-\Delta}\sum\theta_p\psi_{a_p}(X_p/\Lambda)$, gives the formula with the shift $\gamma^\Delta(\Phi_\Lambda+CU')(\gamma\,\cdot)$. This equals $\Phi_{\gamma\Lambda}$, because $P_{1,\Lambda}(\gamma r)=\gamma^{-2\Delta}P_{\gamma,\gamma\Lambda}(r)$ and $g_\gamma(\gamma r)=\gamma^{-2\Delta}P_{1,\gamma}(r)$.
+\end{proof}
+
+\subsection{One step, and single sources}
+
+Let $\abs{\cdot}^{\ge1}$ be the anchored norm of the non-constant part, and let $l_0(I)=1$ for $\abs I$ odd and $l_0(I)=2$ for $\abs I$ even.
+
+\begin{lemma}\label{lem:onestep}
+For $\gamma\in[\gamma_0,\gamma_0^2]$ and a source $U$,
+\[
+\abs{\Lf_\gamma(U)^I}^{\ge1}_{X_I/\gamma}\le e^{-c_\gamma\St(X_I)^\sigma}\Bigl[C\gamma^{-l_0(I)\Delta}\abs{U^I}^{\ge1}_{X_I}+C_{n,\gamma}\sum_\pi\prod_{B\in\pi}\abs{U^B}^{\ge1}_{X_B}\Bigr],
+\]
+where $\pi$ runs over the partitions of $I$ into at least two blocks. The change of the constant, $\cst(\Lf_\gamma(U)^I)-\cst(U^I)$, measured in $\abs\cdot_{X_I/\gamma}$, is bounded by the same expression with $C$ replaced by $C_{n,\gamma}$.
+\end{lemma}
+
+\begin{proof}
+Constant parts of the $U^B$ do not contribute to truncated expectations with more than one entry. The term with $r=1$, $s=0$ is $D_\gamma E_\gamma U^I$; use Proposition~\ref{prop:bounds}(i) and Lemma~\ref{lem:scaling}(c). The terms with $r=1$, $s\ge1$ are bounded by Proposition~\ref{prop:bounds}(iv) and are $O(C_\gamma\eps)$; for $\eps_0$ small they are at most $\gamma_0^{-4\Delta-4}$ times $\abs{U^I}^{\ge1}$ and are absorbed. The terms with $r\ge2$ are bounded by Proposition~\ref{prop:bounds}(iv). For the constant produced by $E_\gamma U^I$ use that a constant $c$ anchored at $X_I$ has norm $\abs cw_\kappa(X_I)$, so $\abs cw_\kappa(X_I/\gamma)\le e^{-c_\gamma\St(X_I)^\sigma}\abs{U^I}_{X_I}^{\ge1}$.
+\end{proof}
+
+For a smooth function $f$ with $\abs{\partial^\alpha f(x)}\le C_\alpha e^{-2\kappa\abs x^\sigma}$ let $F_a[f](Y)$ be the derivative of $H_*$ in the direction of the field $\varphi_b(y)=\Omega_{ab}f(Y-y)$. It has an odd number of legs and is anchored at $\{Y\}$. For an odd functional $Z$ let $\ell(Z)\in\C^N$ describe the one-leg part on constant fields, $Z_1[c]=\sum_a\ell_a(Z)c_a$. Let $\Lf^{(1)}_\gamma=D\Lf_\gamma(0)$ be the linearized step and $\widetilde{\Lf}_\gamma=\gamma^\Delta\Lf^{(1)}_\gamma$.
+
+\begin{lemma}\label{lem:single}
+\begin{enumerate}[label=(\alph*)]
+\item $\abs{F_a[f](Y)}_{\{Y\}}\le C_{f}\abs\eps$; if $\int f=0$ then $\ell(F_a[f](Y))=0$; and $\Lf^{(1)}_\gamma F_a[f](Y)=\gamma^\Delta F_a[f(\gamma\,\cdot)](Y/\gamma)$.
+\item If $Z$ is odd, anchored at $\{x_0\}$, and $\ell(\widetilde\Lf_\gamma Z)=0$, then $\abs{\widetilde\Lf_\gamma Z}_{\{x_0/\gamma\}}\le\frac12\abs Z_{\{x_0\}}$.
+\item $Q_\Lambda(Y)=F_a[P_{1,\Lambda}](Y)$ is bounded by $C_\gamma\abs\eps$ uniformly in $\Lambda\ge\gamma_0$ and converges as $\Lambda\to\infty$, with $\abs{Q_\Lambda-Q_\infty}\le C_\gamma\abs\eps\,\Lambda^{-\eta}$ for some $\eta>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The bound follows from that of $H_*$, the decay of $f$ absorbing the factor $e^{\kappa\abs{y-Y}^\sigma}$ in the weight. The one-leg part of $F_a[f]$ comes from the two-leg part of $H_*$, which is translation invariant; on a constant field it is a constant multiple of $\int f$. For the last formula, Proposition~\ref{prop:identities}(c) gives $DT_\gamma(H_*)[\partial_\varphi H_*]=\partial_\varphi(T_\gamma H_*)=\partial_\varphi(D_{1/\gamma}H_*)$, and applying $D_\gamma$ turns this into the derivative of $H_*$ in the direction $\gamma^\Delta\varphi(\gamma\,\cdot)$.
+
+(b) We have $\widetilde\Lf_\gamma Z=\gamma^\Delta D_\gamma E_\gamma Z+W$ with $\abs W\le C_\gamma\abs\eps\,\abs Z$. Put $Z'=E_\gamma Z-\sum_a\ell_a(E_\gamma Z)\,\psi_a(x_0)$. The one-leg part of $Z'$ vanishes on constant fields. Lemma~\ref{lem:scaling}(d) for this part and (c) for the parts with three or more legs give $\abs{\gamma^\Delta D_\gamma Z'}\le C\gamma^{-\min(1,2\Delta)}\abs Z$. The operation $\gamma^\Delta D_\gamma$ does not change $\ell$, so $\ell(E_\gamma Z)=\ell(\widetilde\Lf_\gamma Z)-\ell(W)=-\ell(W)$. Hence
+\[
+\abs{\widetilde\Lf_\gamma Z}\le\bigl(C\gamma^{-\min(1,2\Delta)}+C_\gamma\abs\eps\bigr)\abs Z\le\tfrac12\abs Z .
+\]
+
+(c) By (a) and $P_{1,\gamma\Lambda}=P_{1,\gamma}+P_{\gamma,\gamma\Lambda}$ we have $Q_{\gamma\Lambda}=Q_\gamma+\widetilde\Lf_\gamma Q_\Lambda$, and $\ell(Q_\Lambda)=0$ by Lemma~\ref{lem:P}(e). Therefore $Q_{\gamma_0^{j+1}}-Q_{\gamma_0^j}=\widetilde\Lf_{\gamma_0}^jQ_{\gamma_0}$, and by (b) its norm is at most $2^{-j}C_\gamma\abs\eps$. For general $\Lambda=\gamma_1\gamma_0^j$ with $\gamma_1\in[\gamma_0,\gamma_0^2)$ we have $Q_\Lambda=Q_{\gamma_0^j}+\widetilde\Lf^j_{\gamma_0}Q_{\gamma_1}$. (The anchors are moved by $\widetilde\Lf$; by translation invariance the norms do not depend on them.)
+\end{proof}
+
+\subsection{The scaling limit}
+
+For a source $U$ let $W(U)=\lim_{j\to\infty}\cst\bigl(\Lf^j_{\gamma_0}U\bigr)$. The limit exists by Lemma~\ref{lem:onestep}: the non-constant parts tend to zero geometrically and the changes of the constants are summable. $W$ is a polynomial in $U$. For $U_0=\sum_p\theta_p\psi_{a_p}(X_p)$ with distinct points $X_p$ we define the truncated correlation functions by
+\[
+G^T_n(X)_{a_1\dots a_n}=(-1)^{n(n-1)/2}\,[\theta_1\cdots\theta_n]\,W(U_0),
+\]
+where $[\,\cdot\,]$ takes the coefficient, and the correlation functions $G_n$ by the usual sum over partitions. Formally $W(U_0)=\log\bigl(\int d\mu\,e^{H_*+U_0}/\int d\mu\,e^{H_*}\bigr)$, where $\mu$ has covariance $\Omega P_{0,1}$; the precise meaning is that the infinite volume limit is taken after each renormalization group step. Theorem~\ref{thm:torus} shows that this agrees with the usual finite volume definition. Let $G^{T,(\Lambda)}_n(x)=\Lambda^{n\Delta}G_n^T(\Lambda x)$.
+
+\begin{theorem}\label{thm:limit}
+On configurations of distinct points the functions $G^{T,(\Lambda)}_n$ are of class $C^1$ and converge as $\Lambda\to\infty$, locally uniformly, to continuous functions $S^T_n$. These are invariant under translations, $O(d)$ and $\mathrm{Sp}(N)$, and $S^T_n(\mu x)=\mu^{-n\Delta}S^T_n(x)$ for all $\mu>0$.
+\end{theorem}
+
+\begin{proof}
+Let $\abs{x_p-x_{p'}}\ge r$ and $\abs{x_p}\le R$. Write $\Lambda=\gamma_1\gamma_0^M$ with $\gamma_1\in[\gamma_0,\gamma_0^2)$, and let $U_1=\Lf_{\gamma_1}U_0$, $U_{j+1}=\Lf_{\gamma_0}U_j$, where $U_0$ has the points $X_p=\Lambda x_p$. Then $W(U_0)=\lim_j\cst(U_j)$, because $\Lf_{\gamma_1}$ commutes with $\Lf_{\gamma_0}$. After $j\ge1$ steps the anchors are $x_p/\gamma_0^k$ with $k=j-1-M$, and the total rescaling is $\Lambda_j=\Lambda\gamma_0^k$. We call $k$ the scale and set $b^I_k=\Lambda_j^{\abs I\Delta}(U^I_j)^{\ge1}$. Let
+\[
+\omega_k=\exp\bigl(-\tfrac\kappa4(r\gamma_0^{-k-1})^\sigma\bigr),\qquad\vartheta=2C\gamma_0^{-\Delta}\le\tfrac14 ,
+\]
+with $C$ as in Lemma~\ref{lem:onestep}.
+
+\emph{One source, $I=\{p\}$.} By Proposition~\ref{prop:exact}, $b^{\{p\}}_k=\psi_{a_p}(x_p/\gamma_0^k)+Q_{\Lambda_j}$, which is bounded.
+
+\emph{$\abs I\ge2$, $k\le0$.} By Lemma~\ref{lem:onestep}, $\abs{b^I_{k+1}}\le\omega_k\bigl[A_n\abs{b^I_k}+B_n\sum_\pi\prod_B\abs{b^B_k}\bigr]$ with $A_n=C\gamma_0^{n\Delta}$, and after the first step $\abs{b^I_{-M}}\le B_n\,\omega_{-M-1}$. Since $\omega_k$ decays very fast as $k\to-\infty$, all partial products of the $A_n\omega_k$ are bounded by a constant depending on $n$ and $r$, and $\sum_{k'<k}\omega_{k'}\le C_r\,\omega_{k-1}$. By induction on $\abs I$, $\abs{b_k^I}\le C_{n,r}\,\omega_{k-1}$ for $-M\le k\le0$, uniformly in $M$.
+
+\emph{$k\ge0$.} Here $\gamma_0^{-k\abs I\Delta}\abs{b^I_k}=\Lambda^{\abs I\Delta}\abs{U^I_j}^{\ge1}\le C_{n,r,R}\,\vartheta^k$. For one source this is clear; for $\abs I\ge2$ use induction on $\abs I$ and Lemma~\ref{lem:onestep}, the products over at least two blocks being $O(\vartheta^{2k})$.
+
+\emph{The constants.} The step from $U_j$ to $U_{j+1}$ changes the constant of $U^{\{1..n\}}_j$ by $\Lambda_j^{-n\Delta}\kappa_n(b_k)$, where $\kappa_n$ is a fixed continuous function of the data (the constant parts of the truncated expectations in one step of size $\gamma_0$). Hence
+\[
+\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\,W(U_0)=\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\cst(U_1)+\sum_{k\ge-M}\gamma_0^{-kn\Delta}\kappa_n(b_k).
+\]
+By Lemma~\ref{lem:onestep} and the bounds above, the terms of the sum are bounded by $C_{n,r}\,\omega_k^{1/2}$ for $k<0$ and by $C_{n,r,R}\,\vartheta^k$ for $k\ge0$, and the first term by $C\omega_{-M-1}^{1/2}$.
+
+\emph{Convergence.} Let $\Lambda\to\infty$, so $M\to\infty$, with arbitrary $\gamma_1$. For fixed $k$ the one-source data converge to $\psi_{a_p}(x_p/\gamma_0^k)+Q_\infty$ by Lemma~\ref{lem:single}(c). For $\abs I\ge2$, $b^I_k$ is obtained from a sum over the earlier scales $k'$ of terms built from data with smaller index sets; each term converges by induction, the terms are dominated by $C\omega_{k'}$ uniformly in $M$, and the initial term is $O(\omega_{-M-1})$. So $b_k$ converges, and by dominated convergence
+\[
+G^{T,(\Lambda)}_n\to S^T_n=(-1)^{n(n-1)/2}\sum_{k\in\Z}\gamma_0^{-kn\Delta}\,[\theta_1\cdots\theta_n]\,\kappa_n(b^\infty_k),
+\]
+uniformly on compact sets.
+
+\emph{Regularity and symmetry.} Since $m\ge2$, the map $X\mapsto\psi_a(X)$ is $C^1$ in the anchored norm. For fixed $\Lambda$, $G^{T,(\Lambda)}_n$ is a convergent series of bounded multilinear functions of the sources, hence $C^1$. It has the stated invariances, and $G^{T,(\Lambda)}_n(\mu x)=\mu^{-n\Delta}G^{T,(\Lambda\mu)}_n(x)$. Let $\Lambda\to\infty$.
+\end{proof}
+
+\subsection{Finite volume}
+
+Let $\mathbb T_\ell=\R^d/\ell\Z^d$. For a translation invariant functional $V$ let $\mathrm{per}_\ell V$ be obtained by restricting a translation invariant representation to $x_1\in[0,\ell)^d$ and mapping it to $\mathbb T_\ell$. Put $P^{(\ell)}_{s,1}(x)=\sum_{n\in\Z^d}P_{s,1}(x+\ell n)$ for $s>0$, and $P^{(\ell)}_{0,1}(x)=\ell^{-d}\sum_{q\in(2\pi/\ell)\Z^d,\,q\ne0}\hat P_{0,1}(q)e^{iq\cdot x}$, which is the limit of $P^{(\ell)}_{s,1}$ as $s\to0$ by Lemma~\ref{lem:P}(e).
+
+\begin{theorem}\label{thm:torus}
+There are $\ell_0$ and $\eps_0>0$ such that for $0<\abs\eps\le\eps_0$ and $\ell\ge\ell_0$ the partition function $Z_\ell=\int d\mu_{\Omega P^{(\ell)}_{0,1}}e^{\mathrm{per}_\ell H_*}$ does not vanish, and the truncated functions defined by $\log\bigl(Z_\ell^{-1}\int d\mu_{\Omega P^{(\ell)}_{0,1}}e^{\mathrm{per}_\ell H_*+U_0}\bigr)$ converge to $G^T_n$ as $\ell\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Sections~\ref{sec:setting} and \ref{sec:gauss} hold on $\mathbb T_\ell$ with the torus distance. The Gram constants are bounded by sums $\ell^{-d}\sum_{q\ne0}\abs q^{2\Delta-d+2\abs\alpha}\bar\chi_u(\abs q)$, which are uniformly bounded for $\ell\ge1$; we enlarge $\gr$ accordingly. Let $R^{(\ell)}_\gamma=D_\gamma T_{\Omega P^{(\ell)}_{1/\gamma,1}}$, which maps functionals on $\mathbb T_\ell$ to functionals on $\mathbb T_{\ell/\gamma}$. For small translation invariant $V$,
+\begin{equation}\label{eq:per}
+\norm{R^{(\ell)}_\gamma(\mathrm{per}_\ell V)-\mathrm{per}_{\ell/\gamma}R_\gamma V}\le C_\gamma e^{-c'_\gamma\ell^\sigma}\norm V .
+\end{equation}
+To see this, lift the vertices in the tree formula on the torus to $\R^d$ one after the other along the tree. The periodized tree lines, summed over the lifts, give exactly the periodization of the corresponding term on $\R^d$; only the covariance in the Pfaffian differs, being $g^{(\ell)}=P^{(\ell)}_{1/\gamma,1}$ instead of $g=g_\gamma$ at the lifted points. If two such points are at distance at most $\ell/2$, then $g^{(\ell)}-g$ and its derivatives are $O(e^{-c\ell^\sigma})$; otherwise the vertices and lines joining them have total length at least $\ell/2$, and the slack in the weights gives the same factor. Interpolate $g+t(g^{(\ell)}-g)$, which has a Gram representation in a direct sum with uniform constants, and differentiate in $t$.
+
+Let $\ell_j=\ell\gamma_0^{-j}$, and write the interaction after $j$ steps as $V_j=\mathrm{per}_{\ell_j}H_*+Y_j$, with $Y_0=0$. By \eqref{eq:per} and $R_{\gamma_0}H_*=H_*$,
+\[
+\norm{Y_{j+1}}\le C_\gamma\norm{Y_j}+C_\gamma\abs\eps\,e^{-c'_\gamma\ell_j^\sigma}.
+\]
+Since $\ell_i=\gamma_0^{j-i}\ell_j$, iteration gives $\norm{Y_j}\le C\abs\eps e^{-c'_\gamma\ell_j^\sigma/2}$ as long as $\ell_j\ge\ell_0$, with $\ell_0$ large. Let $J$ be such that $\ell_J\in[\ell_0,\gamma_0\ell_0)$. The remaining covariance $P^{(\ell_J)}_{0,1}$ lives on a torus of bounded size, so its constants depend only on $\ell_0$, and for $\eps_0$ small the last integration converges. All logarithms are convergent series, hence $Z_\ell\ne0$, and the composition of the integrations is the integration with covariance $P^{(\ell)}_{0,1}$.
+
+The sources flow as in Section~\ref{sec:corr} with $V_j$ and $P^{(\ell_j)}_{1/\gamma_0,1}$ in place of $H_*$ and $g_{\gamma_0}$. The proof of Lemma~\ref{lem:onestep} uses only $\norm{V_j}\le C\abs\eps$ and the estimates of Sections~\ref{sec:setting} and \ref{sec:gauss}, so it applies. Single sources are contracted by $C\gamma_0^{-\Delta}+C_\gamma\abs\eps$ per step, and by induction all non-constant parts are $O(C_n4^{-j})$, uniformly in $\ell$. Hence the changes of the constants are summable uniformly in $\ell$, and the last integration contributes $O(C_n4^{-J})$, which tends to $0$. For fixed $j$ the data on the torus converge as $\ell\to\infty$ to those on $\R^d$, since their difference satisfies a recursion with an inhomogeneity $O(e^{-c'_\gamma\ell_j^\sigma})$. Dominated convergence finishes the proof.
+\end{proof}
+
+\section{Conformal covariance}\label{sec:conf}
+
+\subsection{The Ward identity with a cutoff}
+
+For a source $U$ let
+\[
+\cK^*_\xi(U)=\cK_\xi(H_*+U)-\cK_\xi(H_*)=\delta_\xi U-\tfrac12\Delta_{\Omega u_\xi}U-\tfrac12(\partial U,\Omega u_\xi\,\partial U)-(\partial H_*,\Omega u_\xi\,\partial U),
+\]
+with constants kept.
+
+\begin{proposition}\label{prop:wardcut}
+Let $U_0=\sum_p\theta_p\psi_{a_p}(X_p)$ with distinct points $X_p$, and let $\xi=\xi_b$. Then
+\[
+DW(U_0)\,[\cK^*_\xi(U_0)]=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Transport.} We first show, for every source $U$, that
+\begin{equation}\label{eq:transport}
+D\Lf_\gamma(U)\,[\cK^*_\xi(U)]=\cK^*_{\xi^\gamma}(\Lf_\gamma U).
+\end{equation}
+Let $T=T_{\Omega P_{s,1}}$. Apply Lemma~\ref{lem:transport}(a) in finite volume to $H_*^L+U$ and to $H_*^L$, and subtract. The difference of the left sides is
+\[
+DT(H^L_*+U)\bigl[\cK_\xi(H_*^L+U)-\cK_\xi(H_*^L)\bigr]+\bigl(DT(H_*^L+U)-DT(H_*^L)\bigr)\bigl[\cK_\xi(H^L_*)\bigr].
+\]
+In the second term the constants proportional to the volume cancel exactly, and what remains consists of truncated expectations containing at least one factor $U$ and the factor $\cK_\xi(H_*^L)$. The latter tends to $\cK_\xi(H_*)=0$ in $\norm\cdot_\rho$, so by Proposition~\ref{prop:bounds}(iv) the second term tends to $0$. Letting $L\to\infty$, taking $s=1/\gamma$, applying $D_\gamma$ and using Lemma~\ref{lem:transport}(b), we obtain \eqref{eq:transport}.
+
+\emph{Iteration.} Let $U_j=\Lf^j_{\gamma_0}U_0$. Since $\xi_b^\gamma=\gamma\xi_b$, \eqref{eq:transport} and the chain rule give
+\[
+\cst\Bigl(D\Lf^j_{\gamma_0}(U_0)[\cK^*_\xi(U_0)]\Bigr)=\cst\,\cK^*_{\gamma_0^j\xi}(U_j).
+\]
+The left side tends to $DW(U_0)[\cK^*_\xi(U_0)]$, since Lemma~\ref{lem:onestep} applies to $U_0+t\,\cK^*_\xi(U_0)$ and $W$ is a polynomial. On the right, $\delta_\xi U_j$ has no constant part, and $(\partial H_*,\Omega u_\xi\partial U_j)$ has none because $H_*$ has at least two legs. What remains is $-\gamma_0^j$ times the pairing with
+\[
+F_b(x,y)=\Omega\,b\cdot(x+y)\,u(x-y)
+\]
+of the two-leg part $U_{j,2}$, and of the products of the one-leg parts $U_{j,1}$.
+
+\emph{Parity.} The kernel $F_b$ is odd under $(x,y)\mapsto(-x,-y)$. The anchors $X_p/\gamma_0^j$ tend to the origin, and we measure all $U_j$ with the anchor $\{0\}$. Split $U_j=U_j^++U_j^-$ into the parts even and odd under $\psi\mapsto\psi(-\,\cdot)$. Since $H_*$ and $g_\gamma$ are invariant, the flow respects this splitting, and only $U^-_{j,2}$ and products $U^+_{j,1}U^-_{j,1}$ contribute. Now $U^-$ and $E_\gamma U^-$ vanish on constant fields, so Lemma~\ref{lem:scaling}(d) gives an extra factor $\gamma_0^{-1}$. With $\vartheta=2C\gamma_0^{-\Delta}$ we show by induction on $\abs I$ that
+\[
+\abs{U^{I,+}_j}_{\{0\}}\le C'(1+j)^{\abs I-1}\vartheta^{l_0(I)j},\qquad\abs{U^{I,-}_j}_{\{0\}}\le C'(1+j)^{\abs I-1}\vartheta^{l_0(I)j}\gamma_0^{-j}.
+\]
+In the recursion from Lemma~\ref{lem:onestep}, the linear term of $U^{I,-}$ has a factor $C\gamma_0^{-l_0\Delta-1}+C_\gamma\abs\eps\le\vartheta^{l_0(I)}\gamma_0^{-1}$, and the linear term of $U^{I,+}$ a factor at most $\vartheta^{l_0(I)}$. The terms with at least two blocks $B$ satisfy $\sum_Bl_0(B)\ge l_0(I)$ and $\sum_B(\abs B-1)\le\abs I-2$, and in the odd part at least one factor is odd. Summing over the steps gives one more power of $1+j$, and the induction follows. Consequently the right side is bounded by $C'\gamma_0^j(1+j)^{2n}\vartheta^{2j}\gamma_0^{-j}$, which tends to $0$.
+\end{proof}
+
+Without the parity argument the right side would only be bounded by $\gamma_0^{j(1-2\Delta)}$, which suffices for $d=3$ but not for $d\le2$.
+
+\subsection{The Ward identity in the scaling limit}
+
+We need that two kinds of modifications of the sources do not survive the scaling limit.
+
+\begin{lemma}\label{lem:negligible}
+Let $n\ge2$, let $x_p$ be distinct with $\abs{x_p-x_{p'}}\ge r$ and $\abs{x_p}\le R$, let $U_0=\sum_p\theta_p\psi_{a_p}(\Lambda x_p)$, and let $Y$ be a source with anchors $\Lambda x_p$ such that
+\begin{enumerate}
+\item $Y^{\{p\}}=F_{a_p}[f_p](\Lambda x_p)$, where $f_p$ is a combination with bounded coefficients of finitely many fixed functions $f$ as in Lemma~\ref{lem:single} with $\int f=0$;
+\item for $\abs I\ge2$, $\abs{Y^I}_{\Lambda X_I}\le Ce^{-\frac\kappa4(\Lambda r)^\sigma}$.
+\end{enumerate}
+Then $\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\bigl(W(U_0+Y)-W(U_0)\bigr)$ and $\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\,DW(U_0)[Y]$ tend to $0$ as $\Lambda\to\infty$, uniformly in such $x$.
+\end{lemma}
+
+\begin{proof}
+We compare the data $b_k$ in the proof of Theorem~\ref{thm:limit} for $U_0+tY$, $0\le t\le1$, with those for $U_0$; let $d_k$ be the difference. The components $\{p\}$ evolve linearly. By Lemma~\ref{lem:single}(a) the part coming from $Y^{\{p\}}$, after $j$ steps and normalized, is $\widetilde Y_j=\Lambda_j^{2\Delta}F_{a_p}[f_p(\Lambda_j\,\cdot)](x_p/\gamma_0^k)$. It satisfies $\widetilde Y_{j+1}=\widetilde\Lf_{\gamma_0}\widetilde Y_j$ and $\ell(\widetilde Y_j)=0$, so $\abs{\widetilde Y_j}\le C2^{-j}$ by Lemma~\ref{lem:single}(b). Hence $\abs{d_k^{\{p\}}}\le C2^{-(M+k)}$.
+
+For $\abs I\ge2$ the difference satisfies the recursion of Lemma~\ref{lem:onestep} with at least one factor $d_k^B$ in every term. Its initial value after one step is $O(\omega_{-M-1})$: the data $Y^I$ are of this size since $\frac\kappa4(\Lambda r)^\sigma\ge\kappa(\gamma_0^Mr)^\sigma$, and the other terms connect separated points. Induction on $\abs I$, using $\sum_{k'<k}2^{k-k'}\omega_{k'}\le C_r\omega_{k-1}$, gives
+\[
+\abs{d^I_k}\le C\,2^{-(M+k)}\omega_{k-1}\quad(k\le0),\qquad\gamma_0^{-k\abs I\Delta}\abs{d_k^I}\le C\,2^{-M}\vartheta^k\quad(k\ge0).
+\]
+Consequently the changes of the terms $\gamma_0^{-kn\Delta}\kappa_n(b_k)$ are bounded by $C2^{-M}\omega_k^{1/2}$ for $k<0$ and $C2^{-M}\vartheta^k$ for $k\ge0$. The first step and the constant parts of $Y$ itself contribute terms that vanish as $\Lambda\to\infty$. This proves the first claim. The expression $\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\bigl(W(U_0+tY)-W(U_0)\bigr)$ is a polynomial in $t$ of degree at most $n$ which tends to $0$ uniformly on $[0,1]$; by Markov's inequality so does its derivative at $t=0$, which is the second claim.
+\end{proof}
+
+\begin{theorem}\label{thm:wardlimit}
+For $n\ge2$ and $b\in\R^d$, in the sense of distributions on configurations of distinct points,
+\[
+\sum_{p=1}^n\bigl(\xi_b(x_p)\cdot\nabla_{x_p}+2\Delta\,b\cdot x_p\bigr)S^T_n(x_1,\dots,x_n)=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:wardcut} with $X_p=\Lambda x_p$ and $\xi=\xi_{b/\Lambda}$. We have $\cK^*_\xi(U_0)=\sum_p\theta_p\,\delta_\xi\psi_{a_p}(X_p)+c-Y$, where $c=-\frac12(\partial U_0,\Omega u_\xi\partial U_0)$ is a constant, quadratic in the $\theta_p$, with coefficients proportional to $b\cdot(x_p+x_{p'})\,u(\Lambda(x_p-x_{p'}))$, and $Y=(\partial H_*,\Omega u_\xi\partial U_0)$. Since
+\[
+u_{\xi_{b/\Lambda}}(\Lambda x,y)=2(b\cdot x)\,u(\Lambda x-y)+\Lambda^{-1}f_b(\Lambda x-y),\qquad f_b(r)=-(b\cdot r)\,u(r),
+\]
+we have $Y=\sum_p\theta_pF_{a_p}\bigl[2(b\cdot x_p)u+\Lambda^{-1}f_b\bigr](\Lambda x_p)$. Both $u$ and $f_b$ have integral zero, by (U2) and because $u$ is radial. Moreover $\xi_{b/\Lambda}(\Lambda x)\cdot\nabla_{\Lambda x}=\xi_b(x)\cdot\nabla_x$ and $\sigma_{\xi_{b/\Lambda}}(\Lambda x)=2b\cdot x$. Taking the coefficient of $\theta_1\cdots\theta_n$ and multiplying by $\Lambda^{n\Delta}$ we get, up to the common sign,
+\[
+\sum_p\bigl(\xi_b(x_p)\cdot\nabla_{x_p}+2\Delta\,b\cdot x_p\bigr)G^{T,(\Lambda)}_n(x)=\mathrm I_\Lambda+\mathrm{II}_\Lambda,
+\]
+where $\mathrm I_\Lambda$ comes from $c$ and tends to $0$ since $u$ decays fast, and $\mathrm{II}_\Lambda$ comes from $Y$ and tends to $0$ by Lemma~\ref{lem:negligible}. The left side converges in the sense of distributions by Theorem~\ref{thm:limit}.
+\end{proof}
+
+\subsection{Finite conformal transformations}
+
+The identity of Theorem~\ref{thm:wardlimit} can be integrated without solving for the flow of $\xi_b$, because the inversion $\iota(x)=x/\abs x^2$ turns $\xi_b$ into a constant vector field. Let $\Conf_n$ be the set of $n$-tuples of distinct points of $\R^d$, and let $S$ be a continuous function on $\Conf_n$ with values in a finite-dimensional space which satisfies:
+\begin{enumerate}
+\item $S$ is invariant under translations and under $O(d)$;
+\item $S(\mu x)=\mu^{-n\Delta}S(x)$ for $\mu>0$;
+\item for all $b\in\R^d$ and $f\in C_c^\infty(\Conf_n)$,
+\begin{equation}\label{eq:weakward}
+\int\Bigl[-\sum_p\xi_b(x_p)\cdot\nabla_{x_p}f+2(\Delta-d)\Bigl(\sum_pb\cdot x_p\Bigr)f\Bigr]S\,dx=0 .
+\end{equation}
+\end{enumerate}
+Here (iii) is the weak form of the identity of Theorem~\ref{thm:wardlimit}, and $\Delta$ may be any real number.
+
+\begin{lemma}\label{lem:inversion}
+Let $x\in\Conf_n$ with all $x_p\ne0$, and suppose that there is $e\in\R^d\setminus\{0\}$ such that $x_p\ne-e$ and $x_p\notin\{te:t\ge0\}$ for all $p$. Then $S(x)=\prod_p\abs{x_p}^{-2\Delta}\,S(\iota x_1,\dots,\iota x_n)$.
+\end{lemma}
+
+\begin{proof}
+On $\Omega_0=\{y\in\Conf_n:y_p\ne0\}$ let $T(y)=\prod_p\abs{y_p}^{-2\Delta}S(\iota y_1,\dots,\iota y_n)$. The derivative of $\iota$ satisfies $D\iota(x)\,\xi_b(x)=-b$. Let $h\in C_c^\infty(\Omega_0)$ and apply \eqref{eq:weakward} to $f(x)=\prod_p\abs{x_p}^{2(\Delta-d)}h(\iota x)$. The bracket becomes $\prod_p\abs{x_p}^{2(\Delta-d)}\bigl(\sum_pb\cdot\nabla_ph\bigr)(\iota x)$, and the change of variables $x=\iota y$, with $dx=\prod\abs{y_p}^{-2d}dy$, gives
+\[
+\int\Bigl(\sum_pb\cdot\nabla_ph(y)\Bigr)T(y)\,dy=0 .
+\]
+So the continuous function $T$ has vanishing distributional derivative in the direction $(b,\dots,b)$, and is therefore constant along every segment in that direction contained in $\Omega_0$.
+
+Now let $y_p=\iota(x_p+e)$. The segment from $y$ to $(y_p-\iota(e))_p$ lies in $\Omega_0$: the points remain distinct, and $y_p=s\,\iota(e)$ with $0<s\le1$ would mean $x_p=(s^{-1}-1)e$. Hence $T(y)=T(y-\iota(e))$. To evaluate both sides we use $\abs{\iota a-\iota c}=\abs{a-c}/(\abs a\abs c)$ and the identity
+\[
+\iota\bigl(\iota(x+e)-\iota(e)\bigr)+e=\abs e^2\,s_e(\iota x),
+\]
+where $s_e$ is the reflection in the hyperplane orthogonal to $e$. By translation invariance, $T(y)=\prod\abs{x_p+e}^{2\Delta}S(x)$, and
+\[
+T(y-\iota(e))=\prod_p\Bigl(\frac{\abs{x_p+e}\,\abs e}{\abs{x_p}}\Bigr)^{2\Delta}S\bigl(\abs e^2s_e\iota x-e\bigr)=\prod_p\Bigl(\frac{\abs{x_p+e}}{\abs{x_p}}\Bigr)^{2\Delta}S(\iota x),
+\]
+using invariance under translations and reflections and homogeneity.
+\end{proof}
+
+\begin{theorem}\label{thm:mobius}
+Let $S$ satisfy \textup{(i)--(iii)}, let $f$ be a M\"obius transformation and $x\in\Conf_n$ with $f(x_p)\ne\infty$. Assume $d\ge2$, or $d=1$ and $f^{-1}(\infty)\notin[\min x_p,\max x_p]$. Then
+\[
+S(x)=\prod_p\abs{J_f(x_p)}^{\Delta/d}\,S(f(x_1),\dots,f(x_n)).
+\]
+\end{theorem}
+
+\begin{proof}
+A M\"obius transformation fixing $\infty$ is a similarity $x\mapsto rAx+v$ with $r>0$, $A\in O(d)$ \cite{Beardon}; then $\abs{J_f}=r^d$ and the claim is (i) and (ii). Otherwise let $c=f^{-1}(\infty)$. The map $z\mapsto f(c+\iota z)$ fixes $\infty$, so $f(x)=rA\,\iota(x-c)+v$ and $\abs{J_f(x)}=r^d\abs{x-c}^{-2d}$. The points $x_p-c$ satisfy the assumption of Lemma~\ref{lem:inversion}: for $d\ge2$ take $e$ not parallel to any of them; for $d=1$ they all have the same sign, and we take $e$ of the opposite sign with $\abs e\ne\abs{x_p-c}$. Hence
+\[
+S(x)=S(x-c)=\prod_p\abs{x_p-c}^{-2\Delta}S(\iota(x-c))=\prod_p\abs{x_p-c}^{-2\Delta}r^{n\Delta}S(f(x)).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(iii)}]
+By Theorems~\ref{thm:limit} and \ref{thm:wardlimit}, $S^T_n$ satisfies (i)--(iii) for $n\ge2$, and $S_1^T=0$. So Theorem~\ref{thm:mobius} applies to the truncated functions, and therefore to $S_n$, which is a sum of products of them.
+\end{proof}
+
+For $d=1$ the orientation preserving maps allowed in Theorem~\ref{thm:mobius} form the identity component of $\{g\in PSL_2(\R):g(x_p)\ne\infty\text{ for all }p\}$. For $d\ge2$, Theorem~\ref{thm:mobius} has also been checked formally in Lean~4 (Appendix~\ref{app:code}).
+
+\section{Independence of the cutoff and non-triviality}\label{sec:univ}
+
+\begin{theorem}\label{thm:univ}
+Let $u,u'\in\cU$. For $\abs\eps$ small, depending on $u$ and $u'$, one has $S_n^u=(c_u/c_{u'})^{n/2}S_n^{u'}$.
+\end{theorem}
+
+\begin{proof}
+We use the same $\sigma,\kappa$ (the smaller ones), and the same $\gamma_0,h$. Both sides vanish for odd $n$. Replacing $u'$ by $\lambda u'$ with $\lambda\in\R\setminus\{0\}$ replaces the kernels $H_{*,l}^{u'}$ by $\lambda^{-l/2}H_{*,l}^{u'}$ and multiplies $S_n^{u'}$ by $\lambda^{n/2}$; only even $l$ and $n$ occur. So we may assume $c_u=c_{u'}$ and prove $S_n^u=S_n^{u'}$. Let
+\[
+E=P^u_{0,1}-P^{u'}_{0,1}=P^{u'}_{1,\infty}-P^u_{1,\infty}.
+\]
+This function is smooth, decays like $e^{-3\kappa\abs x^\sigma}$, and $\hat E(q)=\abs q^{2\Delta-d}(\chi_u-\chi_{u'})(\abs q)=O(\abs q^2)$ at the origin. Hence $\Omega E$ satisfies \textup{(G)}, with vectors built from $\abs{\hat E}^{1/2}$ and $\operatorname{sgn}(\hat E)\abs{\hat E}^{1/2}$. We take $h$ large enough for $u$, $u'$ and $E$. Proposition~\ref{prop:bounds} holds for $T_E:=T_{\Omega E}$ without rescaling, with output weight $w_\kappa(x)$ (and $w_{\kappa/2}(x)$ in (iii)), because a tree line now only has to carry the weight $e^{\kappa\abs{x-y}^\sigma}$, which is beaten by the decay of $E$. In the identities below the condition \textup{(D)} for $E$ and its rescalings is met after decreasing $\kappa$, which is harmless since they are identities between distributions.
+
+Let $E^{(1/\gamma)}=P^u_{0,1/\gamma}-P^{u'}_{0,1/\gamma}$. Then $P^{u'}_{1/\gamma,1}+E=P^u_{1/\gamma,1}+E^{(1/\gamma)}$, and $D_\gamma T_{\Omega E^{(1/\gamma)}}=T_ED_\gamma$ by Proposition~\ref{prop:identities}(b). With (a) of that proposition this gives
+\[
+R^{u'}_\gamma T_E=T_E R^u_\gamma .
+\]
+So $T_EH^u_*$ is a fixed point of $R^{u'}_\gamma$. It is small, and its quartic coupling is $\lambda_*+O(\eps^2)\ne0$. By Theorem~\ref{thm:fixed}, $T_EH^u_*=H_*^{u'}$.
+
+For sources put $\mathcal T(U)=T_E(H^u_*+U)-T_E(H_*^u)$. The same identities give $\Lf^{u'}_\gamma\mathcal T=\mathcal T\,\Lf^u_\gamma$, constants included. Since the non-constant parts of $(\Lf^{u}_{\gamma_0})^jU_0$ tend to zero, we get $W^{u'}(\mathcal T U_0)=W^u(U_0)$. By Proposition~\ref{prop:identities}(d),
+\[
+\mathcal TU_0=U_0+\tfrac12E_{\Omega E}[U_0^2](0)+\bigl[H^{u'}_*(\cdot+\Omega EU_0)-H_*^{u'}\bigr].
+\]
+So $Y=\mathcal TU_0-U_0$ satisfies the assumptions of Lemma~\ref{lem:negligible}: its one-source components are $F_{a_p}[E](X_p)$, built from $H_*^{u'}$, and $\int E=0$; its other components are pairings of $H_*^{u'}$ with several factors $E(X_p-\cdot)$, and constants, which are bounded by $Ce^{-\kappa\St(X_I)^\sigma}$. Hence $\Lambda^{n\Delta}[\theta_1\cdots\theta_n]\bigl(W^{u'}(U_0+Y)-W^{u'}(U_0)\bigr)\to0$ for $X_p=\Lambda x_p$, which proves the claim for truncated functions.
+\end{proof}
+
+\begin{proposition}\label{prop:nontrivial}
+We have $S_2(x_1,x_2)_{ab}=C_\psi\,\Omega_{ab}\abs{x_1-x_2}^{-2\Delta}$ with $C_\psi=c_u+O(\eps)$, and, locally uniformly,
+\[
+S^T_4(x_1,\dots,x_4)_{a_1a_2a_3a_4}=\lambda_*\,c_u^4\,\mathsf A\int_{\R^d}\prod_{p=1}^4\abs{x_p-z}^{-2\Delta}dz+O(\eps^2),
+\]
+where, with $\Omega_{pq}=\Omega_{a_pa_q}$, $\mathsf A=8(\Omega_{12}\Omega_{34}-\Omega_{13}\Omega_{24}+\Omega_{14}\Omega_{23})$. In particular $S_4^T\not\equiv0$ for small $\eps\ne0$.
+\end{proposition}
+
+\begin{proof}
+The form of $S_2$ follows from the invariances. For $H_*=0$ one has $S_2=\Omega P_{0,\infty}$, and all terms containing $H_*$ are $O(\eps)$.
+
+For $S^T_4$ we use the notation of the proof of Theorem~\ref{thm:limit}, with $\gamma=\gamma_0$. By Proposition~\ref{prop:exact} the data at scale $k$ are explicit:
+\[
+b^I_k=\bigl[H_*(\cdot+\hat\Phi_k)\bigr]_I^{\ge1}+1_{I=\{p\}}\,\psi_{a_p}(x_p/\gamma^k),\qquad\hat\Phi_{k,b}(y)=\sum_p\theta_p\Omega_{a_pb}P_{1,\Lambda_j}(x_p/\gamma^k-y),
+\]
+where $[\,\cdot\,]_I$ is the coefficient of $\theta_I$. Moreover $c_\Lambda$ is quadratic in $\theta$, so
+\[
+\Lambda^{4\Delta}[\theta_1\cdots\theta_4]\cst U_j=\mathsf F_k,\qquad\mathsf F_k:=\gamma^{-4k\Delta}\bigl[H_*(\hat\Phi_k)\bigr]_{\{1234\}},
+\]
+and $G^{T,(\Lambda)}_4=\lim_{k\to\infty}\mathsf F_k$. Let $H=\nu_*\cO_2+\lambda_*\cO_4$, $K_*=H_*-H=O(\eps^2)$, and $d^I_k=[K_*(\cdot+\hat\Phi_k)]_I^{\ge1}$.
+
+\emph{Claim:} $\abs{d_k^I}\le C\eps^2$, with the decay in $k$ of the proof of Theorem~\ref{thm:limit}: $\abs{d^I_k}\le C\eps^2\omega_{k-1}$ for $k\le0$, $\abs I\ge2$, and $\gamma^{-k\abs I\Delta}\abs{d^I_k}\le C\eps^2\vartheta^k$ for $k\ge0$. Contraction with the lines of one step amounts to the shift by $\hat\varphi_{k,b}(y)=\sum_p\theta_p\Omega_{a_pb}g_\gamma(x_p/\gamma^k-y)$; by Proposition~\ref{prop:identities}(c), for any $F$,
+\begin{equation}\label{eq:shift}
+\bigl[(D_\gamma E_\gamma F)(\cdot+\hat\Phi_{k+1})\bigr]_I=\gamma^{\abs I\Delta}D_\gamma\bigl[E_\gamma\bigl(F(\cdot+\hat\Phi_k+\hat\varphi_k)\bigr)\bigr]_I .
+\end{equation}
+Since $H_*=D_\gamma E_\gamma H_*+D_\gamma\cN_\gamma(H_*)$, we have $K_*=D_\gamma E_\gamma K_*+D_\gamma\cN_\gamma(H_*)-(H-D_\gamma E_\gamma H)$, and by \eqref{eq:system}, up to a constant,
+\[
+H-D_\gamma E_\gamma H=(1-\gamma^{2\eps})\lambda_*\cO_4+\gamma^{d-2\Delta}\beta_2(H_*)\cO_2=O(\eps^2).
+\]
+Hence $d_{k+1}=\gamma^{\abs I\Delta}D_\gamma[E_\gamma(K_*(\cdot+\hat\Phi_k+\hat\varphi_k))]_I+s_k$. The first term consists of $E_\gamma d_k^I$ and of contractions of $d_k^{I\setminus A}$, $A\ne\emptyset$, with the lines in $\hat\varphi_k$ (with $d^\emptyset_k=K_*$). The source $s_k$ has two parts. The one coming from $\cN_\gamma(H_*)$ consists of truncated expectations with at least two factors, each of which is $H_*$ or a component of $H_*(\cdot+\hat\Phi_k)$; all of these are $O(\eps)$, so this part is $O(\eps^2)$. The other, $(H-D_\gamma E_\gamma H)(\cdot+\hat\Phi_{k+1})$, is an explicit local polynomial with coefficients $O(\eps^2)$ in which some fields are replaced by the propagators $P_{1,\Lambda_{j+1}}(x_p/\gamma^{k+1}-y)$. Since $2\Delta<d$ these have integrable singularities: for $k\ge0$ the normalized norms are bounded by $\gamma^{-k\Delta}$, $(1+k)\gamma^{-k(2\Delta-2\abs\eps)}$ and $\gamma^{-k(\Delta+2\eps)}$ for $\abs I=1,2,3$, and for $k<0$, $\abs I\ge2$, they are small because the points are far apart. The induction on $\abs I$ now goes as in the proof of Theorem~\ref{thm:limit}. For $\abs I=1$ one uses that $\ell(d_k^{\{p\}})=0$, since $\int P_{1,\Lambda_j}=0$, and the argument of Lemma~\ref{lem:single}(b), now with an inhomogeneity of order $\eps^2$. This proves the claim.
+
+Now $H_*=R_\gamma H_*$ and \eqref{eq:shift} give
+\[
+\mathsf F_{k+1}-\mathsf F_k=\gamma^{-4k\Delta}\Bigl[(E_\gamma H_*)(\hat\Phi_k+\hat\varphi_k)-H_*(\hat\Phi_k)+\cN_\gamma(H_*)(\hat\Phi_k+\hat\varphi_k)\Bigr]_{\{1234\}} .
+\]
+Here $E_\gamma H$ differs from $H$ by a multiple of $\cO_2$ and a constant, which do not contribute to the coefficient of $\theta_1\theta_2\theta_3\theta_4$, and the contributions of $K_*$ and $\cN_\gamma$ are $O(\eps^2)$ by the claim. Therefore
+\[
+\mathsf F_{k+1}-\mathsf F_k=\lambda_*\gamma^{-4k\Delta}\bigl[\cO_4(\hat\Phi_k+\hat\varphi_k)-\cO_4(\hat\Phi_k)\bigr]_{\{1234\}}+e_k,
+\]
+with $\abs{e_k}\le C\eps^2\omega_k^{1/2}$ for $k<0$ and $C\eps^2\vartheta^k$ for $k\ge0$. Since $P_{1,\Lambda_j}+g_\gamma=P_{1/\gamma,\Lambda_j}$, a change of variables and Lemma~\ref{lem:P}(a) show that the first term equals $\lambda_*\mathsf A\,\gamma^{-2\eps k}(\mathsf B_{k+1}-\mathsf B_k)$, where
+\[
+\mathsf B_k=\int\prod_{p=1}^4P_{\gamma^{-k},\Lambda}(x_p-z)\,dz .
+\]
+Here $\abs{\mathsf B_{k+1}-\mathsf B_k}$ is bounded by $C\omega_k^{1/2}$ for $k<0$ and by $C\gamma^{-2\Delta k}$ for $k\ge0$. The initial term $\mathsf F_{-M}$ and $\mathsf B_{-M}$ tend to $0$ as $M\to\infty$. Summing over $k\ge-M$, using $\sum_k\abs{\gamma^{-2\eps k}-1}\,\abs{\mathsf B_{k+1}-\mathsf B_k}=O(\eps)$, gives
+\[
+G^{T,(\Lambda)}_4=\lambda_*\mathsf A\int\prod_{p=1}^4P_{0,\Lambda}(x_p-z)\,dz+O(\eps^2)+o(1).
+\]
+Finally let $\Lambda\to\infty$; here $\abs{P_{0,\Lambda}(x)}\le C\abs x^{-2\Delta}$, $P_{0,\Lambda}\to P_{0,\infty}$, and the limit integral converges since $2\Delta<d<8\Delta$. We have $\mathsf A\ne0$ since $N\ge4$, and $\lambda_*\ne0$.
+\end{proof}
+
+Together with Theorems~\ref{thm:fixed}, \ref{thm:limit}, \ref{thm:wardlimit}, \ref{thm:mobius} and \ref{thm:univ}, this completes the proof of Theorem~\ref{thm:main}.
+
+\section{The fixed point of Giuliani, Mastropietro and Rychkov}\label{sec:gmr}
+
+\begin{proposition}\label{prop:GMR}
+Let $u$ be as in Remark~\ref{rem:GMRcutoff}, let $\gamma_0$ be large and $\eps>0$ small. Then the fixed point of \cite[Theorem 6.1]{GMR} for the step $\gamma_0$ is $H_*$.
+\end{proposition}
+
+\begin{proof}
+In \cite{GMR} an interaction is written as $\sum_A\int H(A,x)\Psi(A,x)\,dx$, where $\Psi(A,x)$ is a product of fields $\psi_a$ and first derivatives $\partial_\mu\psi_a$, one at each point. The size of the kernels with $l$ legs is $\norm{H_l}_w=\max_{\abs A=l}\int_{x_1=0}\abs{H(A,x)}\,w(x)$ with $w(x)=\exp\bigl(\bar C(\St(x)/\gamma)^\sigma\bigr)$, where $\bar C>0$ does not depend on $\gamma$ \cite[Eqs.\ (4.12)--(4.16)]{GMR}. By \cite[Theorem 6.1, Corollary 6.1 and Eq.\ (3.12)]{GMR}, for $\gamma$ large and $\eps$ small there is a fixed point $H$, with non-zero local couplings of order $\eps$, such that $\norm{H_l}_w\le C_\gamma(C_\gamma\eps)^{\max(1,\,l/2-1)}$; it satisfies $R_\gamma H=H$. There are at most $(N(d+1))^l$ labels $A$, so $\norm H\le C_\gamma\eps$ with parameters $(2,\bar C\gamma^{-\sigma},h)$. We may assume $\kappa\le\bar C$. In the proof of Proposition~\ref{prop:bounds} the input weight enters only through the inequality $w_{\kappa}(x/\gamma)\le w_{\bar C\gamma^{-\sigma}}(x)$ for the points of each vertex. So one step, applied to $H$ with parameters $(2,\bar C\gamma^{-\sigma},h)$, produces an interaction with parameters $(2,\kappa,h)$, that is, $\norm{H}_{(2,\kappa,h)}=\norm{R_\gamma H}_{(2,\kappa,h)}\le C_\gamma\eps$. Hence $H$ lies in the ball of Theorem~\ref{thm:fixed} and is a non-zero fixed point of $R_\gamma$. Therefore $H=H_*$.
+\end{proof}
+
+In particular the correlation functions of the fermion field in the fixed point theory of \cite{GMR} have scaling limits with the properties of Theorem~\ref{thm:main}, for every cutoff function admitted there.
+
+\section{Open problems}
+
+The theorem concerns the fermion field. It would be natural to prove conformal covariance for the correlations of composite scaling operators, such as the density $\psi\Omega\psi$, whose dimension is anomalous \cite{GMRS}, and to establish the operator product expansion. For $d=1$, the covariance under M\"obius transformations whose pole separates the points is not decided by the argument above, which does not control the correlations near infinity. For $N=8$ the second order term of the quartic coupling vanishes, and a fixed point of size $\sqrt{\eps}$ is expected \cite[Section 8.1.1]{GMR}. Finally, it would be interesting to carry the argument over to bosonic models, where the conjectures of \cite{Abdesselam18} on the long-range $\varphi^4$ model are the natural target.
+
+\appendix
+
+\section{Computer checks}\label{app:code}
+
+The repository that accompanies this paper contains four small programs that check algebraic identities and coefficients. None of the proofs depends on them.
+\begin{itemize}
+\item \texttt{checks/beta\_coefficient.py}: the identity defining $b_N$ in the proof of Lemma~\ref{lem:oneloop}, by exact integer computations in the Grassmann algebra for $N=4,6,8,10$.
+\item \texttt{checks/conformal\_identities.py}: the identity used in Lemma~\ref{lem:radial} and the decomposition of $\xi_b(x+c)$ used in Theorem~\ref{thm:ward}, symbolically for $d=1,2,3$.
+\item \texttt{checks/bubble\_integral.py}: the integral in Lemma~\ref{lem:oneloop} at $\eps=0$, numerically.
+\item \texttt{checks/one\_loop\_cancellation\_d1.py}: a consistency check for $d=1$. At $\eps\ne0$ the exponents in the integral of Proposition~\ref{prop:nontrivial} add up to $2-4\eps$ instead of $2$, so this term alone is not covariant. The program verifies numerically that the second order term compensates the defect when the coupling has the value of Theorem~\ref{thm:fixed}.
+\end{itemize}
+
+The repository also contains a formalization in Lean~4 with Mathlib of Theorem~\ref{thm:mobius} for $d\ge2$; the statement is \texttt{Conformal.mobius\_covariance} in the file \texttt{lean/Conformal/Covariance.lean}. Its hypotheses are: continuity on configurations of distinct points, invariance under translations and orthogonal maps, homogeneity of degree $-n\Delta$, and the identity \eqref{eq:weakward} for test functions of product form. Its conclusion is the covariance under every element of the group generated by isometries, dilations and the inversion. The formalization covers this step only: the construction of the correlation functions and the proof that they satisfy the hypotheses (Sections~\ref{sec:setting}--\ref{sec:conf}) are not formalized. The proof uses no axioms beyond the three standard ones of Lean.
+
+\begin{thebibliography}{99}
+\bibitem{Abdesselam07} A.~Abdesselam, A complete renormalization group trajectory between two fixed points, \emph{Comm. Math. Phys.} \textbf{276} (2007), 727--772.
+\bibitem{Abdesselam18} A.~Abdesselam, Towards three-dimensional conformal probability, \emph{p-Adic Numbers Ultrametric Anal. Appl.} \textbf{10} (2018), 233--252. arXiv:1511.03180.
+\bibitem{ACG} A.~Abdesselam, A.~Chandra and G.~Guadagni, Rigorous quantum field theory functional integrals over the $p$-adics I: anomalous dimensions, arXiv:1302.5971.
+\bibitem{AR} A.~Abdesselam and V.~Rivasseau, Trees, forests and jungles: a botanical garden for cluster expansions, in \emph{Constructive Physics}, Lecture Notes in Phys. \textbf{446}, Springer, 1995, pp.~7--36.
+\bibitem{Beardon} A.~F.~Beardon, \emph{The geometry of discrete groups}, Graduate Texts in Mathematics \textbf{91}, Springer, 1983.
+\bibitem{BK} D.~C.~Brydges and T.~Kennedy, Mayer expansions and the Hamilton--Jacobi equation, \emph{J. Stat. Phys.} \textbf{48} (1987), 19--49.
+\bibitem{BMS} D.~C.~Brydges, P.~K.~Mitter and B.~Scoppola, Critical $(\Phi^4)_{3,\epsilon}$, \emph{Comm. Math. Phys.} \textbf{240} (2003), 281--327.
+\bibitem{CaiDing} Z.~Cai and J.~Ding, Scaling limit of critical loop soup clusters in three, four, and five dimensions, arXiv:2609.08702.
+\bibitem{CGN} F.~Camia, C.~Garban and C.~M.~Newman, Planar Ising magnetization field I. Uniqueness of the critical scaling limit, \emph{Ann. Probab.} \textbf{43} (2015), 528--571.
+\bibitem{CHI} D.~Chelkak, C.~Hongler and K.~Izyurov, Conformal invariance of spin correlations in the planar Ising model, \emph{Ann. of Math.} \textbf{181} (2015), 1087--1138.
+\bibitem{DTW} B.~Delamotte, M.~Tissier and N.~Wschebor, Scale invariance implies conformal invariance for the three-dimensional Ising model, \emph{Phys. Rev. E} \textbf{93} (2016), 012144.
+\bibitem{DTW2} G.~De Polsi, M.~Tissier and N.~Wschebor, Conformal invariance and vector operators in the $O(N)$ model, \emph{J. Stat. Phys.} \textbf{177} (2019), 1089--1130.
+\bibitem{GK1} K.~Gaw\k{e}dzki and A.~Kupiainen, Renormalizing the nonrenormalizable, \emph{Phys. Rev. Lett.} \textbf{55} (1985), 363--365.
+\bibitem{GK2} K.~Gaw\k{e}dzki and A.~Kupiainen, Gross--Neveu model through convergent perturbation expansions, \emph{Comm. Math. Phys.} \textbf{102} (1985), 1--30.
+\bibitem{GGM} A.~Giuliani, R.~L.~Greenblatt and V.~Mastropietro, The scaling limit of the energy correlations in non-integrable Ising models, \emph{J. Math. Phys.} \textbf{53} (2012), 095214.
+\bibitem{GMR} A.~Giuliani, V.~Mastropietro and S.~Rychkov, Gentle introduction to rigorous renormalization group: a worked fermionic example, \emph{J. High Energy Phys.} \textbf{2021}, no.~1, 026. arXiv:2008.04361.
+\bibitem{GMRS} A.~Giuliani, V.~Mastropietro, S.~Rychkov and G.~Scola, Non-trivial fixed point of a $\psi^4_d$ fermionic theory, II: anomalous exponent and scaling operators, \emph{Comm. Math. Phys.} \textbf{406} (2025), 257. arXiv:2404.14904.
+\bibitem{GMT} A.~Giuliani, V.~Mastropietro and F.~L.~Toninelli, Non-integrable dimers: universal fluctuations of tilted height profiles, \emph{Comm. Math. Phys.} \textbf{377} (2020), 1883--1959.
+\bibitem{Greenblatt} R.~L.~Greenblatt, Constructing a weakly-interacting fixed point of the fermionic Polchinski equation, \emph{J. Math. Phys.} \textbf{65} (2024), 112301. arXiv:2401.04462.
+\bibitem{Kenyon} R.~Kenyon, Conformal invariance of domino tiling, \emph{Ann. Probab.} \textbf{28} (2000), 759--795.
+\bibitem{LSW} M.~Lohmann, G.~Slade and B.~C.~Wallace, Critical two-point function for long-range $O(n)$ models below the upper critical dimension, \emph{J. Stat. Phys.} \textbf{169} (2017), 1132--1161.
+\bibitem{Nakayama} Y.~Nakayama, Scale invariance vs conformal invariance, \emph{Phys. Rep.} \textbf{569} (2015), 1--93.
+\bibitem{PRVZ} M.~F.~Paulos, S.~Rychkov, B.~C.~van Rees and B.~Zan, Conformal invariance in the long-range Ising model, \emph{Nuclear Phys. B} \textbf{902} (2016), 246--291.
+\bibitem{Polyakov} A.~M.~Polyakov, Conformal symmetry of critical fluctuations, \emph{JETP Lett.} \textbf{12} (1970), 381--383.
+\bibitem{Schafer} L.~Sch\"afer, Conformal covariance in the framework of Wilson's renormalization group approach, \emph{J. Phys. A} \textbf{9} (1976), 377--395.
+\bibitem{Slade} G.~Slade, Critical exponents for long-range $O(n)$ models below the upper critical dimension, \emph{Comm. Math. Phys.} \textbf{358} (2018), 343--436.
+\bibitem{Smirnov} S.~Smirnov, Conformal invariance in random cluster models. I. Holomorphic fermions in the Ising model, \emph{Ann. of Math.} \textbf{172} (2010), 1435--1467.
+\end{thebibliography}
+
+\end{document}
